@@ -1,0 +1,920 @@
+import { useState } from 'react';
+import { PublicFooter } from '../components/PublicFooter';
+import { PublicHeader } from '../components/PublicHeader';
+import { SafeImage } from '../components/SafeImage';
+import { useEventHub } from '../context/EventHubContext';
+import { CATEGORIES_LIST, STITCH_IMAGES } from '../data/seed';
+
+export function HomePage() {
+  const {
+    events,
+    venues,
+    bookings,
+    navigate,
+    registerForEvent,
+    openQrModalForEvent,
+    switchRole,
+  } = useEventHub();
+
+  const [homeFilter, setHomeFilter] = useState<'all' | 'AI & ML' | 'Hackathon' | 'Entrepreneurship'>('all');
+
+  const publishedEvents = events.filter((e) => e.status === 'Published');
+  const featuredEvent = publishedEvents.find((e) => e.id === 'evt-summit') ?? publishedEvents[0];
+
+  const cardPool = publishedEvents.filter((e) => e.id !== featuredEvent?.id);
+  const filteredHomeCards =
+    homeFilter === 'all'
+      ? cardPool.slice(0, 3)
+      : cardPool.filter((e) => e.filterCategory === homeFilter || e.category.includes(homeFilter));
+
+  const totalRegistrations = 3842 + Math.max(0, bookings.filter((b) => b.status === 'Active').length - 3);
+  const featuredPct = featuredEvent
+    ? Math.min(100, Math.round((featuredEvent.booked / featuredEvent.capacity) * 100))
+    : 91;
+  const featuredRemaining = featuredEvent
+    ? Math.max(0, featuredEvent.capacity - featuredEvent.booked)
+    : 38;
+
+  const isEventBooked = (eventId: string) =>
+    bookings.some((b) => b.eventId === eventId && b.status === 'Active');
+
+  const handleEventPrimaryAction = (eventId: string) => {
+    if (isEventBooked(eventId)) {
+      openQrModalForEvent(eventId);
+    } else {
+      registerForEvent(eventId);
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
+      <PublicHeader />
+
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="relative border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface overflow-hidden">
+          {/* Wavy Flower Background Layer */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            <svg
+              className="hero-wave-layer w-full h-full opacity-25 dark:opacity-20"
+              viewBox="0 0 1440 720"
+              fill="none"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <path
+                d="M-80 560 C 220 440, 480 680, 820 520 C 1120 380, 1320 520, 1540 420"
+                stroke="#7167F5"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M-80 610 C 260 490, 520 710, 880 560 C 1180 430, 1360 560, 1540 470"
+                stroke="#35C7B0"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                opacity="0.7"
+              />
+              <path
+                d="M-60 180 C 240 100, 460 280, 780 150 C 1080 30, 1300 180, 1520 90"
+                stroke="#7167F5"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                opacity="0.5"
+              />
+              <g transform="translate(1220, 140)">
+                <path d="M0 -68 C 24 -44, 24 -12, 0 0 C -24 -12, -24 -44, 0 -68 Z" fill="#7167F5" fillOpacity="0.35" />
+                <path d="M64 -22 C 48 10, 18 18, 0 0 C 12 -24, 38 -36, 64 -22 Z" fill="#35C7B0" fillOpacity="0.3" />
+                <path d="M40 56 C 8 52, -8 24, 0 0 C 26 2, 44 26, 40 56 Z" fill="#7167F5" fillOpacity="0.28" />
+                <path d="M-40 56 C -44 26, -26 2, 0 0 C 8 24, -8 52, -40 56 Z" fill="#35C7B0" fillOpacity="0.28" />
+                <path d="M-64 -22 C -38 -36, -12 -24, 0 0 C -18 18, -48 10, -64 -22 Z" fill="#7167F5" fillOpacity="0.32" />
+                <circle cx="0" cy="0" r="10" fill="#F5B95F" fillOpacity="0.65" />
+              </g>
+              <g transform="translate(180, 560) scale(0.85)">
+                <path d="M0 -68 C 24 -44, 24 -12, 0 0 C -24 -12, -24 -44, 0 -68 Z" fill="#35C7B0" fillOpacity="0.32" />
+                <path d="M64 -22 C 48 10, 18 18, 0 0 C 12 -24, 38 -36, 64 -22 Z" fill="#7167F5" fillOpacity="0.28" />
+                <path d="M40 56 C 8 52, -8 24, 0 0 C 26 2, 44 26, 40 56 Z" fill="#35C7B0" fillOpacity="0.25" />
+                <path d="M-40 56 C -44 26, -26 2, 0 0 C 8 24, -8 52, -40 56 Z" fill="#7167F5" fillOpacity="0.25" />
+                <path d="M-64 -22 C -38 -36, -12 -24, 0 0 C -18 18, -48 10, -64 -22 Z" fill="#35C7B0" fillOpacity="0.3" />
+                <circle cx="0" cy="0" r="9" fill="#F5B95F" fillOpacity="0.6" />
+              </g>
+              <g transform="translate(640, 620) scale(0.55)">
+                <path d="M0 -68 C 24 -44, 24 -12, 0 0 C -24 -12, -24 -44, 0 -68 Z" fill="#7167F5" fillOpacity="0.25" />
+                <path d="M64 -22 C 48 10, 18 18, 0 0 C 12 -24, 38 -36, 64 -22 Z" fill="#35C7B0" fillOpacity="0.25" />
+                <path d="M-64 -22 C -38 -36, -12 -24, 0 0 C -18 18, -48 10, -64 -22 Z" fill="#35C7B0" fillOpacity="0.25" />
+                <circle cx="0" cy="0" r="8" fill="#F5B95F" fillOpacity="0.5" />
+              </g>
+            </svg>
+          </div>
+
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column */}
+              <div className="lg:col-span-6 flex flex-col gap-6">
+                <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline">
+                  <span className="w-2 h-2 rounded-full bg-brand-teal" />
+                  <span className="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                    Campus Event Management
+                  </span>
+                </div>
+
+                <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                  Campus events
+                  <span className="block text-light-primary dark:text-dark-secondary">
+                    made effortless
+                  </span>
+                </h1>
+
+                <p className="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary max-w-prose text-pretty">
+                  From workshops and hackathons to academic summits and career fairs, discover what’s
+                  on, register in one tap, and walk in with a QR pass.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => navigate('events')}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 cursor-pointer"
+                  >
+                    <span>Browse Events</span>
+                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      arrow_forward
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      switchRole('organizer', true);
+                      navigate('organizer');
+                    }}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated cursor-pointer"
+                  >
+                    <span>Host an Event</span>
+                  </button>
+                </div>
+
+                {/* Summary Statistics */}
+                <div className="grid grid-cols-3 gap-4 pt-6 border-t border-light-outline dark:border-dark-outline">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex items-center justify-center shrink-0">
+                      <span
+                        className="material-symbols-outlined text-light-primary dark:text-dark-on-primary-container text-title-md"
+                        aria-hidden="true"
+                      >
+                        event
+                      </span>
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                        {42 + publishedEvents.length}
+                      </span>
+                      <span className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                        Events
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex items-center justify-center shrink-0">
+                      <span
+                        className="material-symbols-outlined text-light-secondary dark:text-dark-secondary text-title-md"
+                        aria-hidden="true"
+                      >
+                        group
+                      </span>
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                        {totalRegistrations.toLocaleString()}
+                      </span>
+                      <span className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                        Registrations
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex items-center justify-center shrink-0">
+                      <span
+                        className="material-symbols-outlined text-light-primary dark:text-dark-on-primary-container text-title-md"
+                        aria-hidden="true"
+                      >
+                        apartment
+                      </span>
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                        {10 + venues.length}
+                      </span>
+                      <span className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                        Venues
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Collage Composition */}
+              <div className="lg:col-span-6 relative">
+                <div className="grid grid-cols-12 gap-4 items-center">
+                  <div className="col-span-5 flex flex-col gap-4">
+                    <div className="rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card aspect-[4/3]">
+                      <SafeImage
+                        src={STITCH_IMAGES.eventHackathon}
+                        alt="Students collaborating at a campus hackathon"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => navigate('events')}
+                      className="rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card p-3.5 flex items-center gap-3 text-left hover:border-brand-violet transition-colors cursor-pointer"
+                    >
+                      <div className="w-8 h-8 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+                        <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                          check_circle
+                        </span>
+                      </div>
+                      <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                        Register in One Tap
+                      </span>
+                    </button>
+                  </div>
+
+                  <div className="col-span-7 flex flex-col gap-4">
+                    {featuredEvent && (
+                      <div className="rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card">
+                        <div className="aspect-video overflow-hidden">
+                          <SafeImage
+                            src={featuredEvent.image}
+                            alt="University technology conference keynote speaker presenting to students in a modern auditorium"
+                          />
+                        </div>
+                        <div className="p-4 flex flex-col gap-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">
+                              Featured
+                            </span>
+                            <span className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">
+                              {featuredEvent.dateBadge} · 09:30 AM
+                            </span>
+                          </div>
+                          <h2 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+                            Annual Campus Tech Summit
+                          </h2>
+                          <div className="flex items-center justify-between gap-2 pt-1">
+                            <span className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">
+                              {featuredEvent.booked} / {featuredEvent.capacity} booked
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => navigate('event-details', { eventId: featuredEvent.id })}
+                              className="font-label text-label-md text-light-secondary dark:text-dark-secondary hover:opacity-80 cursor-pointer"
+                            >
+                              Inspect →
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-12 gap-3 items-center">
+                      <button
+                        type="button"
+                        onClick={() => navigate('participant')}
+                        className="col-span-7 rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card p-3 flex items-center gap-2.5 text-left hover:border-brand-violet transition-colors cursor-pointer"
+                      >
+                        <div className="w-8 h-8 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                            qr_code_2
+                          </span>
+                        </div>
+                        <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                          Get Your QR Pass
+                        </span>
+                      </button>
+                      <div className="col-span-5 rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card aspect-[4/3]">
+                        <SafeImage
+                          src={STITCH_IMAGES.eventAiWorkshop}
+                          alt="Students in an AI workshop"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Featured Event Spotlight */}
+        {featuredEvent && (
+          <section
+            id="featured-event"
+            className="py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary"
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div className="flex flex-col gap-1">
+                  <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                    Featured Event
+                  </h2>
+                  <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                    Flagship university conference curated for engineering, product, and research
+                    teams.
+                  </p>
+                </div>
+                <span className="font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums">
+                  Registration closes Dec 12
+                </span>
+              </div>
+
+              <article className="rounded-lg overflow-hidden bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline grid grid-cols-1 lg:grid-cols-12">
+                <div className="lg:col-span-7 aspect-video lg:aspect-auto overflow-hidden">
+                  <SafeImage
+                    src={STITCH_IMAGES.eventEntrepreneurship}
+                    alt="Male student founder presenting at a university conference stage"
+                  />
+                </div>
+                <div className="lg:col-span-5 p-6 lg:p-8 flex flex-col justify-between gap-6">
+                  <div className="flex flex-col gap-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-2.5 py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md">
+                        Technology Conference
+                      </span>
+                      <span className="px-2.5 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">
+                        Free Entry
+                      </span>
+                    </div>
+
+                    <h3 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                      {featuredEvent.title}
+                    </h3>
+                    <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-pretty">
+                      {featuredEvent.fullDesc}
+                    </p>
+
+                    <div className="grid grid-cols-2 gap-4 pt-2">
+                      <div className="flex items-center gap-2 text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                        <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                          calendar_today
+                        </span>
+                        <span className="font-body text-body-md tabular-nums">
+                          {featuredEvent.dateFull}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                        <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                          schedule
+                        </span>
+                        <span className="font-body text-body-md tabular-nums">
+                          {featuredEvent.timeRange}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 text-light-on-surface-secondary dark:text-dark-on-surface-secondary col-span-2">
+                        <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                          location_on
+                        </span>
+                        <span className="font-body text-body-md">
+                          {featuredEvent.venue} · Engineering Block A
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-2 pt-2">
+                      <div className="flex items-center justify-between font-label text-label-md tabular-nums">
+                        <span className="text-light-on-surface dark:text-dark-on-surface">
+                          {featuredRemaining} seats remaining
+                        </span>
+                        <span className="text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                          {featuredEvent.booked} / {featuredEvent.capacity}
+                        </span>
+                      </div>
+                      <div className="w-full h-2 rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated overflow-hidden">
+                        <div
+                          className="h-full bg-brand-teal rounded-full transition-all"
+                          style={{ width: `${featuredPct}%` }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-light-outline dark:border-dark-outline">
+                    <button
+                      type="button"
+                      onClick={() => handleEventPrimaryAction(featuredEvent.id)}
+                      className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change cursor-pointer ${
+                        isEventBooked(featuredEvent.id)
+                          ? 'bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary'
+                          : 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                      }`}
+                    >
+                      <span>{isEventBooked(featuredEvent.id) ? 'View Pass' : 'Register Now'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate('event-details', { eventId: featuredEvent.id })}
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:border-brand-violet transition-colors duration-state-change cursor-pointer"
+                    >
+                      <span>View Details</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        )}
+
+        {/* Upcoming Events */}
+        <section
+          id="upcoming-events"
+          className="py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+              <div className="flex flex-col gap-1">
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                  Upcoming Events
+                </h2>
+                <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                  Reserve your seat in one click and generate an instant demonstration QR pass.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {(
+                  [
+                    { key: 'all', label: 'All' },
+                    { key: 'AI & ML', label: 'AI & ML' },
+                    { key: 'Hackathon', label: 'Hackathons' },
+                    { key: 'Entrepreneurship', label: 'Entrepreneurship' },
+                  ] as const
+                ).map((chip) => {
+                  const active = homeFilter === chip.key;
+                  return (
+                    <button
+                      key={chip.key}
+                      type="button"
+                      onClick={() => setHomeFilter(chip.key)}
+                      className={`px-3.5 py-1.5 rounded-full font-label text-label-md cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                          : 'bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:border-brand-violet'
+                      }`}
+                    >
+                      {chip.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              {filteredHomeCards.map((ev) => {
+                const booked = isEventBooked(ev.id);
+                const left = Math.max(0, ev.capacity - ev.booked);
+                const pct = Math.min(100, Math.round((ev.booked / ev.capacity) * 100));
+                return (
+                  <article
+                    key={ev.id}
+                    className="h-full rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative aspect-video overflow-hidden">
+                        <SafeImage src={ev.image} alt={ev.title} />
+                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-dark-surface text-dark-on-surface font-label text-label-sm tabular-nums">
+                          {ev.dateBadge}
+                        </span>
+                      </div>
+                      <div className="p-5 flex flex-col gap-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-label text-label-md text-light-primary dark:text-dark-on-primary-container">
+                            {ev.category}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
+                            {booked ? 'Registered' : 'Open'}
+                          </span>
+                        </div>
+                        <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                          {ev.title}
+                        </h3>
+                        <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                          {ev.shortDesc}
+                        </p>
+                        <div className="flex flex-col gap-1.5 text-body-md font-body text-light-on-surface-secondary dark:text-dark-on-surface-secondary pt-1">
+                          <div className="flex items-center gap-2 tabular-nums">
+                            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                              schedule
+                            </span>
+                            <span>
+                              {ev.dateFull} · {ev.timeRange}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                              location_on
+                            </span>
+                            <span>{ev.venue}</span>
+                          </div>
+                        </div>
+                        <div className="flex flex-col gap-1.5 pt-2">
+                          <div className="flex items-center justify-between font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">
+                            <span>{left} seats left</span>
+                            <span>
+                              {ev.booked} / {ev.capacity}
+                            </span>
+                          </div>
+                          <div className="w-full h-1.5 rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-brand-teal transition-all"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <footer className="px-5 py-4 border-t border-light-outline dark:border-dark-outline flex items-center justify-between gap-2 bg-light-surface-secondary dark:bg-dark-surface-secondary">
+                      <button
+                        type="button"
+                        onClick={() => handleEventPrimaryAction(ev.id)}
+                        className={`px-4 py-2 rounded font-label text-label-md hover:opacity-90 transition-opacity duration-state-change cursor-pointer ${
+                          booked
+                            ? 'bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary'
+                            : 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                        }`}
+                      >
+                        {booked ? 'View Pass' : 'Register'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => navigate('event-details', { eventId: ev.id })}
+                        className="px-3 py-2 rounded border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated transition-colors duration-state-change cursor-pointer"
+                      >
+                        View Details
+                      </button>
+                    </footer>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Browse by Category */}
+        <section className="py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex flex-col gap-1">
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                Browse by Category
+              </h2>
+              <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                Explore campus programming across academic, technical, and cultural tracks.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {CATEGORIES_LIST.map((cat) => (
+                <button
+                  key={cat.name}
+                  type="button"
+                  onClick={() => navigate('events', { category: cat.filterKey, venue: 'all' })}
+                  className="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-5 flex items-center justify-between gap-3 hover:border-brand-violet transition-colors duration-state-change text-left cursor-pointer"
+                >
+                  <div className="flex flex-col gap-1">
+                    <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+                      {cat.name}
+                    </span>
+                    <span className="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">
+                      {cat.count} events
+                    </span>
+                  </div>
+                  <span
+                    className="material-symbols-outlined text-light-secondary dark:text-dark-secondary"
+                    aria-hidden="true"
+                  >
+                    {cat.icon}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Popular Venues */}
+        <section
+          id="popular-venues"
+          className="py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex items-end justify-between gap-4">
+              <div className="flex flex-col gap-1">
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                  Popular Venues
+                </h2>
+                <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                  Equipped campus auditoriums, engineering labs, and enterprise conference spaces.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('venues')}
+                className="font-label text-label-md text-light-secondary dark:text-dark-secondary hover:opacity-80 cursor-pointer whitespace-nowrap"
+              >
+                All Venues →
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {venues.slice(0, 2).map((v) => (
+                <article
+                  key={v.id}
+                  onClick={() => navigate('venues')}
+                  className="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col hover:border-brand-violet transition-colors cursor-pointer"
+                >
+                  <div className="aspect-video overflow-hidden">
+                    <SafeImage src={v.image} alt={v.name} />
+                  </div>
+                  <div className="p-6 flex flex-col gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                        {v.name}
+                      </h3>
+                      <span className="font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums">
+                        {v.capacity} capacity
+                      </span>
+                    </div>
+                    <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                      {v.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* How EventHub Works */}
+        <section className="py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div className="flex flex-col gap-1">
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                  How EventHub Works
+                </h2>
+                <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                  From discovery to venue check-in in three clear steps.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  switchRole('organizer', true);
+                  navigate('organizer');
+                }}
+                className="font-label text-label-md text-light-secondary dark:text-dark-secondary hover:opacity-80 transition-opacity duration-state-change cursor-pointer self-start sm:self-auto"
+              >
+                For Organizers &amp; Admins →
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+              <article className="h-full rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col">
+                <div className="aspect-video overflow-hidden border-b border-light-outline dark:border-dark-outline">
+                  <SafeImage
+                    src={STITCH_IMAGES.stepDiscoverEvents}
+                    alt="University student browsing campus events on a laptop"
+                  />
+                </div>
+                <div className="p-5 flex items-start gap-3">
+                  <span
+                    className="material-symbols-outlined text-light-secondary dark:text-dark-secondary mt-0.5"
+                    aria-hidden="true"
+                  >
+                    search
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <h3 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+                      Find events by track, date, or venue
+                    </h3>
+                    <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                      Filter campus conferences, labs, and competitions with live seat counts.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <article className="h-full rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col">
+                <div className="aspect-video overflow-hidden border-b border-light-outline dark:border-dark-outline">
+                  <SafeImage
+                    src={STITCH_IMAGES.stepQrPass}
+                    alt="Student holding smartphone with digital event QR pass at auditorium entrance"
+                  />
+                </div>
+                <div className="p-5 flex items-start gap-3">
+                  <span
+                    className="material-symbols-outlined text-light-secondary dark:text-dark-secondary mt-0.5"
+                    aria-hidden="true"
+                  >
+                    qr_code_2
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <h3 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+                      Reserve a seat &amp; receive a demo pass
+                    </h3>
+                    <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-balance">
+                      Bookings appear immediately in My Bookings with a printable demonstration QR
+                      pass.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <article className="h-full rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col">
+                <div className="aspect-video overflow-hidden border-b border-light-outline dark:border-dark-outline">
+                  <SafeImage
+                    src={STITCH_IMAGES.stepCheckIn}
+                    alt="Campus organizer checking in attendees with a tablet at the event desk"
+                  />
+                </div>
+                <div className="p-5 flex items-start gap-3">
+                  <span
+                    className="material-symbols-outlined text-light-secondary dark:text-dark-secondary mt-0.5"
+                    aria-hidden="true"
+                  >
+                    fact_check
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <h3 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+                      Manage attendance &amp; approvals
+                    </h3>
+                    <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                      Organizers and admins track registrations, export CSV rosters, and review
+                      venue requests.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* For Campus Organizers & Admins */}
+        <section
+          id="organizer-promo"
+          className="py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-6 flex flex-col gap-5">
+                <span className="self-start px-3 py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md">
+                  For Campus Organizers &amp; Admins
+                </span>
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                  Launch structured university events with built-in governance
+                </h2>
+                <p className="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary max-w-prose text-pretty">
+                  Submit event proposals through a 6-step builder, monitor seat utilization charts,
+                  export participant rosters, and simulate QR check-ins at the door.
+                </p>
+
+                <div
+                  id="platform-stats"
+                  className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-light-outline dark:border-dark-outline"
+                >
+                  <div className="p-3.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline">
+                    <div className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                      94%
+                    </div>
+                    <div className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                      Seat utilization
+                    </div>
+                  </div>
+                  <div className="p-3.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline">
+                    <div className="font-headline text-headline-md text-light-secondary dark:text-dark-secondary tabular-nums">
+                      32
+                    </div>
+                    <div className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                      Student clubs
+                    </div>
+                  </div>
+                  <div className="p-3.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline">
+                    <div className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                      {42 + publishedEvents.length}
+                    </div>
+                    <div className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                      Active events
+                    </div>
+                  </div>
+                  <div className="p-3.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline">
+                    <div className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                      {10 + venues.length}
+                    </div>
+                    <div className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                      Campus venues
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      switchRole('organizer', true);
+                      navigate('organizer');
+                    }}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change cursor-pointer"
+                  >
+                    <span>Create Demo Event</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate('venues')}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated transition-colors duration-state-change cursor-pointer"
+                  >
+                    <span>Explore Venues</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card">
+                  <div className="aspect-video overflow-hidden">
+                    <SafeImage
+                      src={STITCH_IMAGES.organizerGovernance}
+                      alt="University event organizers reviewing registration analytics and venue seating layouts"
+                    />
+                  </div>
+                  <div className="p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className="material-symbols-outlined text-light-secondary dark:text-dark-secondary"
+                        aria-hidden="true"
+                      >
+                        edit_calendar
+                      </span>
+                      <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                        6-Step Builder
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className="material-symbols-outlined text-light-secondary dark:text-dark-secondary"
+                        aria-hidden="true"
+                      >
+                        download
+                      </span>
+                      <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                        CSV Roster Export
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className="material-symbols-outlined text-light-secondary dark:text-dark-secondary"
+                        aria-hidden="true"
+                      >
+                        qr_code_scanner
+                      </span>
+                      <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                        Demo QR Check-In
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Final Call to Action */}
+        <section className="py-16 bg-light-surface-secondary dark:bg-dark-surface-secondary">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center gap-5">
+            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Ready to explore campus events?
+            </h2>
+            <p className="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary max-w-prose">
+              Switch between Guest, Participant, Organizer, and Admin demo roles in the top bar to
+              preview every workflow.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => navigate('events')}
+                className="px-5 py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change cursor-pointer"
+              >
+                Browse Events
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  switchRole('organizer', true);
+                  navigate('organizer');
+                }}
+                className="px-5 py-3 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated transition-colors duration-state-change cursor-pointer"
+              >
+                Host an Event
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <PublicFooter />
+    </div>
+  );
+}

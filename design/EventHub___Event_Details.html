@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventHub — Event Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9bd2912882a4302c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet': '#7167F5',
+        'brand-teal': '#35C7B0',
+        'brand-amber': '#F5B95F',
+        'success': '#28BFA9',
+        'on-success': '#00201B',
+        'warning': '#F5B95F',
+        'on-warning': '#291800',
+        'error': '#DE3730',
+        'on-error': '#070707',
+        'light-primary': '#5347D6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E3DFFF',
+        'light-on-primary-container': '#120068',
+        'light-secondary': '#006B5D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6FFEE',
+        'light-on-secondary-container': '#00201B',
+        'light-tertiary': '#815500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#F7F8FC',
+        'light-surface-secondary': '#EFF0FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-elevated': '#E0E2EE',
+        'light-on-surface': '#10131B',
+        'light-on-surface-secondary': '#444650',
+        'light-outline': '#C4C6D1',
+        'light-outline-variant': '#E0E2EE',
+        'dark-primary': '#7167F5',
+        'dark-on-primary': '#0C0045',
+        'dark-primary-container': '#2300A3',
+        'dark-on-primary-container': '#E3DFFF',
+        'dark-secondary': '#35C7B0',
+        'dark-on-secondary': '#00201B',
+        'dark-secondary-container': '#005046',
+        'dark-on-secondary-container': '#72F8E0',
+        'dark-tertiary': '#F5B95F',
+        'dark-on-tertiary': '#291800',
+        'dark-surface': '#10131B',
+        'dark-surface-secondary': '#171B26',
+        'dark-surface-card': '#1E2432',
+        'dark-surface-elevated': '#262D3D',
+        'dark-on-surface': '#F7F8FC',
+        'dark-on-surface-secondary': '#A7ADBC',
+        'dark-outline': '#343B4B',
+        'dark-outline-variant': '#262D3D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-outline dark:border-dark-outline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="../eventhub-events/EventDiscovery.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>All Events</span>
+        </a>
+        <a href="../eventhub-homepage/EventHubHomepage.html" class="hidden sm:flex items-center gap-2">
+          <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">EventHub</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button id="bookmark-btn" type="button" aria-label="Save event" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated">
+          <span id="bookmark-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+          <span id="bookmark-label">Save</span>
+        </button>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface">
+          <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-10">
+    <!-- Cover Banner -->
+    <div class="rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card">
+      <div class="aspect-[21/9] overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBx-6YYBySMk_lp7pqK8zuKUOOt-sFMU6nL1EyHggyggo_OB0h3Xt3CHIXrk8oc7R0vAwwPfkuhYWPLZmCZJ2xteF6GIMPkVbZPJl_u_lS5LMy7MeUKZLXa9wsjM_CuWcRwz27lQaSq4J5H1lsw2U5gYX_0o-WB5mple1Aw_35uOMiwp6igBua2EjBrmgxVrLG-O5vMrgPp8RJ6kavUReE0y_IXw8CssfX9tx-GzKE2SBNV3BBqd_gcfbzN5NB8" alt="Annual Campus Tech and Systems Summit keynote stage" class="w-full h-full object-cover" data-stitch-original-src="1ce7c657b9592f8c===../../images/hero_tech_conference.jpg">
+      </div>
+    </div>
+
+    <!-- Main 12-Col Split -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- Left Content (8 cols) -->
+      <div class="lg:col-span-8 flex flex-col gap-8">
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md">Technology Conference</span>
+            <span class="px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">Published · Free Entry</span>
+          </div>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Annual Campus Tech &amp; Systems Summit 2026</h1>
+          <p class="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-pretty">
+            A full-day technical symposium connecting computer science students, academic researchers, and enterprise systems engineers for keynotes, architecture deep dives, and live Q&amp;A sessions.
+          </p>
+        </div>
+
+        <!-- Agenda -->
+        <section class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Schedule &amp; Agenda</h2>
+          <div class="divide-y divide-light-outline dark:divide-dark-outline">
+            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <span class="sm:col-span-3 font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums">09:30 AM – 10:15 AM</span>
+              <div class="sm:col-span-9 flex flex-col gap-0.5">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Opening Keynote: Designing Resilient Distributed Systems</span>
+                <span class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Dr.Tariq Al-Sayed · Principal Systems Architect</span>
+              </div>
+            </div>
+            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <span class="sm:col-span-3 font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums">10:30 AM – 12:15 PM</span>
+              <div class="sm:col-span-9 flex flex-col gap-0.5">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Technical Track: Retrieval Pipelines &amp; Edge Inference</span>
+                <span class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Engineering Lab Panel · Live Benchmarks</span>
+              </div>
+            </div>
+            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <span class="sm:col-span-3 font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums">02:00 PM – 04:30 PM</span>
+              <div class="sm:col-span-9 flex flex-col gap-0.5">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Enterprise Architecture Reviews &amp; Networking</span>
+                <span class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Engineering Atrium Booths &amp; Student Project Demos</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Venue & Organizer -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <section class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-3">
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Venue Information</h2>
+            <div class="aspect-video rounded overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYJESMjg98f9M3uNwZmeKPjUn72htIPtz9TUbYBIEcPUwvPKyQHcKnLsH1T3L9nDdOHVIrmBSGfQAoWIcWmnSfo3BWRbhuyHcJoIGrcCQA4sGbxrq1uk5Sj2MetwvChKWR0DmRXlBhZSG_vdDIodCYh-bqWJRLQwczh6KtelefNhzb40CNexxMfAHXPR8WggZFO2z6T3iS0HeCU2osJiI_GDXS85HptiDrEngp0E7eh8_IxZmtJJfaYC5NBZEKDg" alt="Grand Innovation Hall auditorium" class="w-full h-full object-cover" data-stitch-original-src="02f14599e7538997===../../images/venue_innovation_hall.jpg">
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Grand Innovation Hall</span>
+              <span class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Engineering Block A, Level 2 · Capacity 450 · Accessible Seating &amp; AV</span>
+            </div>
+          </section>
+
+          <section class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Organizer Details</h2>
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-headline text-title-md">CS</div>
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Computer Science Society</span>
+                  <span class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Lead Organizer: Omar Khalid</span>
+                </div>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Verified student organization hosting technical summits, weekly coding labs, and annual hackathons.</p>
+            </div>
+            <a href="../eventhub-venues/VenueDiscovery.html" class="font-label text-label-md text-light-secondary dark:text-dark-secondary hover:opacity-80">Inspect Campus Venues →</a>
+          </section>
+        </div>
+      </div>
+
+      <!-- Right Sticky Registration Card (4 cols) -->
+      <aside class="lg:col-span-4 rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-5">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">Frontend Registration Demo</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Reserve Your Seat</h2>
+        </div>
+
+        <div class="flex flex-col gap-3 text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+          <div class="flex items-center justify-between">
+            <span>Date</span>
+            <span class="text-light-on-surface dark:text-dark-on-surface font-medium tabular-nums">Dec 14, 2026</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Time</span>
+            <span class="text-light-on-surface dark:text-dark-on-surface font-medium tabular-nums">09:30 AM – 5:00 PM</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Deadline</span>
+            <span class="text-light-on-surface dark:text-dark-on-surface font-medium tabular-nums">Dec 12, 2026</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Status</span>
+            <span id="reg-status-pill" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Open</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-3 border-t border-light-outline dark:border-dark-outline">
+          <div class="flex items-center justify-between font-label text-label-md tabular-nums">
+            <span id="seats-remaining-text" class="text-light-on-surface dark:text-dark-on-surface">38 seats remaining</span>
+            <span id="seats-ratio-text" class="text-light-on-surface-secondary dark:text-dark-on-surface-secondary">412 / 450</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated overflow-hidden">
+            <div id="seats-progress" class="h-full bg-brand-teal rounded-full" style="width: 91%"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2.5 pt-2">
+          <button id="primary-reg-btn" type="button" class="w-full py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+            Register Now (Demo)
+          </button>
+          <button id="cancel-reg-btn" type="button" class="hidden w-full py-2.5 rounded border border-light-outline dark:border-dark-outline text-error font-label text-label-md hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated">
+            Cancel Registration
+          </button>
+        </div>
+
+        <p class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+          Simulated frontend booking. Demonstration QR passes are generated locally and are not backend-verified.
+        </p>
+      </aside>
+    </div>
+
+    <!-- Related Events -->
+    <section class="pt-8 border-t border-light-outline dark:border-dark-outline flex flex-col gap-6">
+      <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Related Events</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="../eventhub-events/EventDiscovery.html" class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline overflow-hidden hover:border-brand-violet transition-colors">
+          <div class="aspect-video overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAos8fAouKqWwmUH9DvtUgdy_XRMnLrhXSXkldz_6g8fQ480Z7FzGUp7XrBxNRTkdkfx7vyQ5R4Yb4IAszITlQtY4nP5PRLkPvc41fGww66CJA2rjbtl3dzL0cmNv2XHhQanLeqMlkQGugjvJaW3XY4qHGPw0g3KdO0hGAJ2JylnfDLurIE7F2TXiBgxkOGEaWQEdy587xKAUpQiBMAvYB9Ht8htQ0rk44YnjtTNuBl2xhfa8HUxEQMF1R3" alt="Applied LLM Systems Workshop" class="w-full h-full object-cover" data-stitch-original-src="cfe0e29b62232409===../../images/event_ai_workshop.jpg"></div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-on-primary-container">AI &amp; ML</span>
+            <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Applied LLM Systems Workshop</h3>
+            <span class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">Dec 16 · Engineering Lab 204</span>
+          </div>
+        </a>
+        <a href="../eventhub-events/EventDiscovery.html" class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline overflow-hidden hover:border-brand-violet transition-colors">
+          <div class="aspect-video overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDwowi56vwxFZPiWxv6Wm-k2Ln2pbsdTtbdzD2jj_8axBiwL0mlq6V2EJ0-F03GDxjCYB3XBSXwV2_WsJWLWdkRv514mGtDkB2WlDjm6n8yHAoEe3w2rY28lzManK5xZABenYOYWUd8EsrRkhNyYyWU9NLw4k5JzntW4SvDcOqjiFpkL_-fxhRSdrZm4Na02UWTBdQ0RjIBn2D_ARQrkZuNbgmhqygWX3dmS1Fg-6t_H9aJwgRHIqyfBw" alt="Campus CodeSprint 2026" class="w-full h-full object-cover" data-stitch-original-src="aad37c4f74afdb60===../../images/event_hackathon.jpg"></div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-on-primary-container">Hackathon</span>
+            <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Campus CodeSprint 2026</h3>
+            <span class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">Dec 19 · Engineering Atrium</span>
+          </div>
+        </a>
+        <a href="../eventhub-events/EventDiscovery.html" class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline overflow-hidden hover:border-brand-violet transition-colors">
+          <div class="aspect-video overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDdp3eVHGW-AgANTdgFagrR67VsJ7rebbAlkpnbE3CMiibfBJgy6QXbyQh4rQRV41cRmWEvAbNVeYzdu5OhPY2DvQIYVezgqfpv6DPvwoJ0PJlA7CuEB-aPLTwtxunSZBFSp8r8ZeBxqOD1Mk1ibo2Umud14fBnfSgdQuV0CGQ49pvuI2kJSLsBAjIyYg0sUMf8KwOumBBmPsWZi2QtWU8-cPWAzszG_OJPn5dwruuIezsIwLwo31GwVTzupA" alt="Robotics and Applied Science Expo" class="w-full h-full object-cover" data-stitch-original-src="239629378cde715f===../../images/event_science_expo.jpg"></div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-on-primary-container">Science Expo</span>
+            <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Robotics &amp; Applied Science Expo</h3>
+            <span class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">Dec 24 · Engineering Atrium</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      try { if (localStorage.getItem('eventhub-theme') === 'light') { root.classList.remove('dark'); themeIcon.textContent = 'dark_mode'; } } catch (e) {}
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('eventhub-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      let saved = false;
+      const bookmarkBtn = document.getElementById('bookmark-btn');
+      bookmarkBtn.addEventListener('click', () => {
+        saved = !saved;
+        document.getElementById('bookmark-icon').textContent = saved ? 'bookmark' : 'bookmark_border';
+        document.getElementById('bookmark-label').textContent = saved ? 'Saved' : 'Save';
+      });
+
+      let booked = 412;
+      const capacity = 450;
+      let isRegistered = false;
+      const primaryBtn = document.getElementById('primary-reg-btn');
+      const cancelBtn = document.getElementById('cancel-reg-btn');
+      const statusPill = document.getElementById('reg-status-pill');
+
+      function syncSeats() {
+        document.getElementById('seats-remaining-text').textContent = (capacity - booked) + ' seats remaining';
+        document.getElementById('seats-ratio-text').textContent = booked + ' / ' + capacity;
+        document.getElementById('seats-progress').style.width = Math.round((booked / capacity) * 100) + '%';
+      }
+
+      primaryBtn.addEventListener('click', () => {
+        if (!isRegistered) {
+          isRegistered = true;
+          booked += 1;
+          primaryBtn.textContent = 'View Demo QR Pass';
+          primaryBtn.className = 'w-full py-3 rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg hover:opacity-90';
+          cancelBtn.classList.remove('hidden');
+          statusPill.textContent = 'Registered';
+          syncSeats();
+        } else {
+          window.location.href = '../eventhub-participant-dashboard/ParticipantDashboard.html';
+        }
+      });
+
+      cancelBtn.addEventListener('click', () => {
+        isRegistered = false;
+        booked -= 1;
+        primaryBtn.textContent = 'Register Now (Demo)';
+        primaryBtn.className = 'w-full py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90';
+        cancelBtn.classList.add('hidden');
+        statusPill.textContent = 'Open';
+        syncSeats();
+      });
+    })();
+  </script>
+
+
+</body></html>

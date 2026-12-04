@@ -1,0 +1,8 @@
+{
+  "name": "EventHub — Campus Event Management Platform",
+  "description": "Every campus event on one platform: discover conferences, workshops, hackathons, and venues, reserve seats with instant QR passes, and manage approvals across Participant, Organizer, and Admin dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

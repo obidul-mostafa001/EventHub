@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventHub — Browse Events</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9bd2912882a4302c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet': '#7167F5',
+        'brand-teal': '#35C7B0',
+        'brand-amber': '#F5B95F',
+        'success': '#28BFA9',
+        'on-success': '#00201B',
+        'warning': '#F5B95F',
+        'on-warning': '#291800',
+        'error': '#DE3730',
+        'on-error': '#070707',
+        'light-primary': '#5347D6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E3DFFF',
+        'light-on-primary-container': '#120068',
+        'light-secondary': '#006B5D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6FFEE',
+        'light-on-secondary-container': '#00201B',
+        'light-tertiary': '#815500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#F7F8FC',
+        'light-surface-secondary': '#EFF0FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-elevated': '#E0E2EE',
+        'light-on-surface': '#10131B',
+        'light-on-surface-secondary': '#444650',
+        'light-outline': '#C4C6D1',
+        'light-outline-variant': '#E0E2EE',
+        'dark-primary': '#7167F5',
+        'dark-on-primary': '#0C0045',
+        'dark-primary-container': '#2300A3',
+        'dark-on-primary-container': '#E3DFFF',
+        'dark-secondary': '#35C7B0',
+        'dark-on-secondary': '#00201B',
+        'dark-secondary-container': '#005046',
+        'dark-on-secondary-container': '#72F8E0',
+        'dark-tertiary': '#F5B95F',
+        'dark-on-tertiary': '#291800',
+        'dark-surface': '#10131B',
+        'dark-surface-secondary': '#171B26',
+        'dark-surface-card': '#1E2432',
+        'dark-surface-elevated': '#262D3D',
+        'dark-on-surface': '#F7F8FC',
+        'dark-on-surface-secondary': '#A7ADBC',
+        'dark-outline': '#343B4B',
+        'dark-outline-variant': '#262D3D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <!-- Top Navigation (Shared Shell) -->
+  <header class="sticky top-0 z-40 bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-outline dark:border-dark-outline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-8">
+        <a href="../eventhub-homepage/EventHubHomepage.html" class="flex items-center gap-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet">
+          <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_available</span>
+          </div>
+          <span class="font-headline text-title-lg tracking-tight text-light-on-surface dark:text-dark-on-surface">EventHub</span>
+        </a>
+        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-6">
+          <a href="../eventhub-homepage/EventHubHomepage.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface">Home</a>
+          <a href="#top" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Browse Events</a>
+          <a href="../eventhub-venues/VenueDiscovery.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface">Venues</a>
+          <a href="../eventhub-participant-dashboard/ParticipantDashboard.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface">My Bookings</a>
+          <a href="../eventhub-organizer-dashboard/OrganizerDashboard.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface">Host an Event</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark or light theme" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated">
+          <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+        </button>
+        <a href="../eventhub-auth/EventHubAuth.html" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90">
+          <span>Tariq A. · Participant</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="hidden lg:hidden border-t border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary px-4 py-4">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-3">
+        <a href="../eventhub-homepage/EventHubHomepage.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary py-1">Home</a>
+        <a href="#top" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-1">Browse Events</a>
+        <a href="../eventhub-venues/VenueDiscovery.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary py-1">Venues</a>
+        <a href="../eventhub-participant-dashboard/ParticipantDashboard.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary py-1">My Bookings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-8">
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Discover Campus Events</h1>
+        <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Search conferences, workshops, hackathons, and career fairs across every campus venue.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <label for="sort-select" class="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Sort by:</label>
+        <select id="sort-select" class="rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline px-3 py-2 font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+          <option value="upcoming">Upcoming first</option>
+          <option value="popular">Most popular</option>
+          <option value="recent">Recently added</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <section aria-label="Search and filters" class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-5 flex flex-col gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-5 relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-title-md" aria-hidden="true">search</span>
+          <input id="search-input" type="search" placeholder="Search by event title, topic, or organizer..." class="w-full rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline pl-10 pr-3.5 py-2.5 text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-secondary dark:placeholder:text-dark-on-surface-secondary focus:border-brand-violet focus:ring-1 focus:ring-brand-violet">
+        </div>
+        <div class="md:col-span-3">
+          <select id="category-filter" aria-label="Filter by category" class="w-full rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3 py-2.5 text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <option value="all">All Categories</option>
+            <option value="Tech Conference">Tech Conference</option>
+            <option value="AI &amp; ML">AI &amp; ML Workshop</option>
+            <option value="Hackathon">Programming Competition</option>
+            <option value="Entrepreneurship">Entrepreneurship</option>
+            <option value="Science Expo">Science Exhibition</option>
+            <option value="Career">Career Development</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <select id="venue-filter" aria-label="Filter by venue" class="w-full rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3 py-2.5 text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <option value="all">All Venues</option>
+            <option value="Grand Innovation Hall">Grand Innovation Hall</option>
+            <option value="Engineering Atrium">Engineering Atrium</option>
+            <option value="Engineering Lab 204">Engineering Lab 204</option>
+            <option value="Business Auditorium B">Business Auditorium B</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <select id="date-filter" aria-label="Filter by date" class="w-full rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3 py-2.5 text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <option value="all">Any Date</option>
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="upcoming">Upcoming</option>
+            <option value="past">Past Events</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-light-outline dark:border-dark-outline">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-quick="all" class="quick-pill px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">Upcoming</button>
+          <button type="button" data-quick="free" class="quick-pill px-3 py-1 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline text-light-on-surface-secondary dark:text-dark-on-surface-secondary font-label text-label-md">Free Events</button>
+          <button type="button" data-quick="popular" class="quick-pill px-3 py-1 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline text-light-on-surface-secondary dark:text-dark-on-surface-secondary font-label text-label-md">Most Popular</button>
+        </div>
+        <div class="flex items-center gap-4">
+          <span id="results-count" class="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">Showing 6 of 6 events</span>
+          <button id="clear-filters" type="button" class="font-label text-label-md text-light-secondary dark:text-dark-secondary hover:opacity-80">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Grid -->
+    <section aria-label="Event results">
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-12 text-center flex flex-col items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated flex items-center justify-center text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search_off</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">No matching events found</h2>
+          <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Try clearing one or more filters or searching with a broader keyword.</p>
+        </div>
+        <button id="empty-reset-btn" type="button" class="px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">Reset All Filters</button>
+      </div>
+    </section>
+
+    <!-- Pagination -->
+    <nav aria-label="Pagination" class="flex items-center justify-between pt-4 border-t border-light-outline dark:border-dark-outline">
+      <span class="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">Page 1 of 2</span>
+      <div class="flex items-center gap-2">
+        <button type="button" disabled class="px-3.5 py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary cursor-not-allowed">Previous</button>
+        <button type="button" class="px-3.5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md tabular-nums">1</button>
+        <button type="button" class="px-3.5 py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card font-label text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums">2</button>
+        <button type="button" class="px-3.5 py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Next</button>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="border-t border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex flex-col gap-1">
+        <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">EventHub</span>
+        <span class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Campus Event Management Platform · Frontend Demonstration</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+        <a href="../eventhub-homepage/EventHubHomepage.html" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Home</a>
+        <a href="../eventhub-venues/VenueDiscovery.html" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Venues</a>
+        <a href="../eventhub-organizer-dashboard/OrganizerDashboard.html" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Organizer Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="1ce7c657b9592f8c===../../images/hero_tech_conference.jpg|||cfe0e29b62232409===../../images/event_ai_workshop.jpg|||aad37c4f74afdb60===../../images/event_hackathon.jpg|||2d4d4bc6d366e3a7===../../images/event_entrepreneurship.jpg|||239629378cde715f===../../images/event_science_expo.jpg|||50d4e35683640529===../../images/event_career_fair.jpg">
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      try { if (localStorage.getItem('eventhub-theme') === 'light') { root.classList.remove('dark'); themeIcon.textContent = 'dark_mode'; } } catch (e) {}
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('eventhub-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-drawer').classList.toggle('hidden'));
+
+      const EVENTS = [
+        { id: 'summit', title: 'Annual Campus Tech & Systems Summit', category: 'Tech Conference', dateBadge: 'Dec 14', dateWindow: 'upcoming', schedule: 'Dec 14, 2026 · 09:30 AM', venue: 'Grand Innovation Hall', booked: 412, capacity: 450, free: true, popular: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBx-6YYBySMk_lp7pqK8zuKUOOt-sFMU6nL1EyHggyggo_OB0h3Xt3CHIXrk8oc7R0vAwwPfkuhYWPLZmCZJ2xteF6GIMPkVbZPJl_u_lS5LMy7MeUKZLXa9wsjM_CuWcRwz27lQaSq4J5H1lsw2U5gYX_0o-WB5mple1Aw_35uOMiwp6igBua2EjBrmgxVrLG-O5vMrgPp8RJ6kavUReE0y_IXw8CssfX9tx-GzKE2SBNV3BBqd_gcfbzN5NB8', desc: 'Full-day symposium covering distributed systems, cloud architecture, and research keynotes.' },
+        { id: 'ai-lab', title: 'Applied LLM Systems Workshop', category: 'AI & ML', dateBadge: 'Dec 16', dateWindow: 'week', schedule: 'Dec 16, 2026 · 2:00 PM', venue: 'Engineering Lab 204', booked: 86, capacity: 120, free: true, popular: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAos8fAouKqWwmUH9DvtUgdy_XRMnLrhXSXkldz_6g8fQ480Z7FzGUp7XrBxNRTkdkfx7vyQ5R4Yb4IAszITlQtY4nP5PRLkPvc41fGww66CJA2rjbtl3dzL0cmNv2XHhQanLeqMlkQGugjvJaW3XY4qHGPw0g3KdO0hGAJ2JylnfDLurIE7F2TXiBgxkOGEaWQEdy587xKAUpQiBMAvYB9Ht8htQ0rk44YnjtTNuBl2xhfa8HUxEQMF1R3', desc: 'Hands-on engineering lab covering retrieval pipelines, prompt evaluation, and deployment.' },
+        { id: 'codesprint', title: 'Campus CodeSprint 2026', category: 'Hackathon', dateBadge: 'Dec 19', dateWindow: 'week', schedule: 'Dec 19, 2026 · 9:00 AM', venue: 'Engineering Atrium', booked: 178, capacity: 200, free: true, popular: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDwowi56vwxFZPiWxv6Wm-k2Ln2pbsdTtbdzD2jj_8axBiwL0mlq6V2EJ0-F03GDxjCYB3XBSXwV2_WsJWLWdkRv514mGtDkB2WlDjm6n8yHAoEe3w2rY28lzManK5xZABenYOYWUd8EsrRkhNyYyWU9NLw4k5JzntW4SvDcOqjiFpkL_-fxhRSdrZm4Na02UWTBdQ0RjIBn2D_ARQrkZuNbgmhqygWX3dmS1Fg-6t_H9aJwgRHIqyfBw', desc: '24-hour algorithmic and full-stack build challenge with enterprise engineering mentors.' },
+        { id: 'pitch', title: 'Founders & Venture Pitch Night', category: 'Entrepreneurship', dateBadge: 'Dec 22', dateWindow: 'upcoming', schedule: 'Dec 22, 2026 · 6:00 PM', venue: 'Business Auditorium B', booked: 116, capacity: 180, free: true, popular: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrCZhASy1vELSaOYDyRLCodDRI3UNRYB6sQ4SwAKjq9sB8iaPYnul9dTbmQM8m5gB-skGRMtpG7MS8pYywqt8UFDKnF_RUkEH49yAD54nP-9RdCD9eITupxvhVczL7tgSI-LSVQtLYnN9cJg-s9DMXdnrerEtJXdzHkrh2h30x3wT-9kc7C5k0yfN1IpRh48pX3tepPQlJdUg2eNMRG0_A6I9cHurSccdIM0CHzPyykm9OBW7enUbLD5SQ8KANFm6YA', desc: 'Student-led startups present live demos to campus incubators and regional venture partners.' },
+        { id: 'science-expo', title: 'Robotics & Applied Science Expo', category: 'Science Expo', dateBadge: 'Dec 24', dateWindow: 'upcoming', schedule: 'Dec 24, 2026 · 11:00 AM', venue: 'Engineering Atrium', booked: 145, capacity: 250, free: true, popular: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDdp3eVHGW-AgANTdgFagrR67VsJ7rebbAlkpnbE3CMiibfBJgy6QXbyQh4rQRV41cRmWEvAbNVeYzdu5OhPY2DvQIYVezgqfpv6DPvwoJ0PJlA7CuEB-aPLTwtxunSZBFSp8r8ZeBxqOD1Mk1ibo2Umud14fBnfSgdQuV0CGQ49pvuI2kJSLsBAjIyYg0sUMf8KwOumBBmPsWZi2QtWU8-cPWAzszG_OJPn5dwruuIezsIwLwo31GwVTzupA', desc: 'Departmental hardware prototypes, autonomous drones, and renewable energy research booths.' },
+        { id: 'career-fair', title: 'Enterprise Engineering Career Fair', category: 'Career', dateBadge: 'Dec 28', dateWindow: 'today', schedule: 'Dec 28, 2026 · 10:00 AM', venue: 'Grand Innovation Hall', booked: 340, capacity: 400, free: true, popular: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDJD-BZpu1Uybl1z45I7Wak8SrI_sxt6s1hr9kKfeJaH8VpYGdIZ8j6iuOrrZSmO_mNAW0V5DScjFvMhH1L2JdHBI6UkBp0XxKKpCCHGKnOUgfSZBGukpEnt3mvM-EjfbMDjxNtw4ScGb6pGG2xL6ZbhC79QhM63lW919tqFYGfMlFrnMGzMsEtIsaMNphB88DmjNHJzTmYaxRi5gLEZLLe-74LU12AWjxF9mNSvsX05WMyEu8nEEUfBes', desc: 'Meet technical recruiters and hiring managers from 28 partner software and hardware firms.' }
+      ];
+
+      const registered = new Set(['summit']);
+      const grid = document.getElementById('events-grid');
+      const emptyState = document.getElementById('empty-state');
+      const resultsCount = document.getElementById('results-count');
+      const searchInput = document.getElementById('search-input');
+      const categoryFilter = document.getElementById('category-filter');
+      const venueFilter = document.getElementById('venue-filter');
+      const dateFilter = document.getElementById('date-filter');
+      const sortSelect = document.getElementById('sort-select');
+      let quickMode = 'all';
+
+      function render() {
+        const q = searchInput.value.trim().toLowerCase();
+        const cat = categoryFilter.value;
+        const ven = venueFilter.value;
+        const dt = dateFilter.value;
+
+        let list = EVENTS.filter((ev) => {
+          if (q && !ev.title.toLowerCase().includes(q) && !ev.desc.toLowerCase().includes(q) && !ev.venue.toLowerCase().includes(q)) return false;
+          if (cat !== 'all' && ev.category !== cat) return false;
+          if (ven !== 'all' && ev.venue !== ven) return false;
+          if (dt !== 'all' && ev.dateWindow !== dt) return false;
+          if (quickMode === 'free' && !ev.free) return false;
+          if (quickMode === 'popular' && !ev.popular) return false;
+          return true;
+        });
+
+        if (sortSelect.value === 'popular') list = [...list].sort((a, b) => (b.booked / b.capacity) - (a.booked / a.capacity));
+        if (sortSelect.value === 'recent') list = [...list].reverse();
+
+        resultsCount.textContent = 'Showing ' + list.length + ' of ' + EVENTS.length + ' events';
+        if (list.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        grid.innerHTML = list.map((ev) => {
+          const pct = Math.min(100, Math.round((ev.booked / ev.capacity) * 100));
+          const left = Math.max(0, ev.capacity - ev.booked);
+          const isReg = registered.has(ev.id);
+          return `
+            <article class="h-full rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-video overflow-hidden">
+                  <img src="${ev.image}" alt="${ev.title}" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-dark-surface text-dark-on-surface font-label text-label-sm tabular-nums">${ev.dateBadge}</span>
+                </div>
+                <div class="p-5 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-light-primary dark:text-dark-on-primary-container">${ev.category}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">${isReg ? 'Registered' : 'Open'}</span>
+                  </div>
+                  <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">${ev.title}</h2>
+                  <p class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">${ev.desc}</p>
+                  <div class="flex flex-col gap-1.5 text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary pt-1">
+                    <div class="flex items-center gap-2 tabular-nums"><span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span><span>${ev.schedule}</span></div>
+                    <div class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span><span>${ev.venue}</span></div>
+                  </div>
+                  <div class="flex flex-col gap-1.5 pt-2">
+                    <div class="flex items-center justify-between font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">
+                      <span>${left} seats left</span>
+                      <span>${ev.booked} / ${ev.capacity}</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated overflow-hidden">
+                      <div class="h-full rounded-full bg-brand-teal" style="width: ${pct}%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-5 py-4 border-t border-light-outline dark:border-dark-outline flex items-center justify-between gap-2 bg-light-surface-secondary dark:bg-dark-surface-secondary">
+                <button type="button" data-reg="${ev.id}" class="px-4 py-2 rounded ${isReg ? 'bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary' : 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'} font-label text-label-md hover:opacity-90">
+                  ${isReg ? 'View Pass' : 'Register'}
+                </button>
+                <a href="../eventhub-event-details/EventDetails.html" class="px-3 py-2 rounded border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated">View Details</a>
+              </footer>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-reg]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-reg');
+            const ev = EVENTS.find((x) => x.id === id);
+            if (!ev) return;
+            if (registered.has(id)) {
+              window.location.href = '../eventhub-participant-dashboard/ParticipantDashboard.html';
+            } else {
+              registered.add(id);
+              ev.booked += 1;
+              render();
+            }
+          });
+        });
+      }
+
+      [searchInput, categoryFilter, venueFilter, dateFilter, sortSelect].forEach((el) => el.addEventListener('input', render));
+      document.querySelectorAll('.quick-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          quickMode = pill.getAttribute('data-quick');
+          document.querySelectorAll('.quick-pill').forEach((p) => {
+            p.className = 'quick-pill px-3 py-1 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline text-light-on-surface-secondary dark:text-dark-on-surface-secondary font-label text-label-md';
+          });
+          pill.className = 'quick-pill px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md';
+          render();
+        });
+      });
+
+      function resetAll() {
+        searchInput.value = '';
+        categoryFilter.value = 'all';
+        venueFilter.value = 'all';
+        dateFilter.value = 'all';
+        quickMode = 'all';
+        render();
+      }
+      document.getElementById('clear-filters').addEventListener('click', resetAll);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetAll);
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

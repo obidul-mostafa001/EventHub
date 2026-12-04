@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventHub — Organizer Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9bd2912882a4302c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet': '#7167F5',
+        'brand-teal': '#35C7B0',
+        'brand-amber': '#F5B95F',
+        'success': '#28BFA9',
+        'on-success': '#00201B',
+        'warning': '#F5B95F',
+        'on-warning': '#291800',
+        'error': '#DE3730',
+        'on-error': '#070707',
+        'light-primary': '#5347D6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E3DFFF',
+        'light-on-primary-container': '#120068',
+        'light-secondary': '#006B5D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6FFEE',
+        'light-on-secondary-container': '#00201B',
+        'light-tertiary': '#815500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#F7F8FC',
+        'light-surface-secondary': '#EFF0FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-elevated': '#E0E2EE',
+        'light-on-surface': '#10131B',
+        'light-on-surface-secondary': '#444650',
+        'light-outline': '#C4C6D1',
+        'light-outline-variant': '#E0E2EE',
+        'dark-primary': '#7167F5',
+        'dark-on-primary': '#0C0045',
+        'dark-primary-container': '#2300A3',
+        'dark-on-primary-container': '#E3DFFF',
+        'dark-secondary': '#35C7B0',
+        'dark-on-secondary': '#00201B',
+        'dark-secondary-container': '#005046',
+        'dark-on-secondary-container': '#72F8E0',
+        'dark-tertiary': '#F5B95F',
+        'dark-on-tertiary': '#291800',
+        'dark-surface': '#10131B',
+        'dark-surface-secondary': '#171B26',
+        'dark-surface-card': '#1E2432',
+        'dark-surface-elevated': '#262D3D',
+        'dark-on-surface': '#F7F8FC',
+        'dark-on-surface-secondary': '#A7ADBC',
+        'dark-outline': '#343B4B',
+        'dark-outline-variant': '#262D3D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased flex">
+
+  <!-- Organizer Sidebar -->
+  <aside id="sidebar" class="hidden lg:flex flex-col justify-between w-64 shrink-0 min-h-screen bg-light-surface-secondary dark:bg-dark-surface-secondary border-r border-light-outline dark:border-dark-outline p-4">
+    <div class="flex flex-col gap-6">
+      <a href="../eventhub-homepage/EventHubHomepage.html" class="flex items-center gap-2.5 px-2 py-1">
+        <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_available</span>
+        </div>
+        <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">EventHub</span>
+      </a>
+      <nav aria-label="Organizer navigation" class="flex flex-col gap-1">
+        <button type="button" data-view="overview" class="org-nav-btn flex items-center gap-3 px-3 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span><span>Overview &amp; Analytics</span>
+        </button>
+        <button type="button" data-view="create" class="org-nav-btn flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-card dark:hover:bg-dark-surface-card font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span><span>Create Event</span>
+        </button>
+        <button type="button" data-view="events" class="org-nav-btn flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-card dark:hover:bg-dark-surface-card font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span><span>My Events</span>
+        </button>
+        <button type="button" data-view="participants" class="org-nav-btn flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-card dark:hover:bg-dark-surface-card font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span><span>Participants</span>
+        </button>
+        <button type="button" data-view="checkin" class="org-nav-btn flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-card dark:hover:bg-dark-surface-card font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span><span>QR Check-in</span>
+        </button>
+      </nav>
+    </div>
+    <div class="pt-4 border-t border-light-outline dark:border-dark-outline flex flex-col gap-2">
+      <div class="px-2 flex flex-col">
+        <span class="font-label text-label-md">Omar Khalid</span>
+        <span class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">CS Society · Organizer</span>
+      </div>
+      <div class="flex gap-2">
+        <a href="../eventhub-participant-dashboard/ParticipantDashboard.html" class="flex-1 text-center py-1.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-sm">Participant</a>
+        <a href="../eventhub-admin-dashboard/AdminDashboard.html" class="flex-1 text-center py-1.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-sm">Organizer</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-h-screen flex flex-col min-w-0">
+    <header class="h-16 border-b border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary px-4 sm:px-6 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button id="mobile-side-btn" type="button" aria-label="Open menu" class="lg:hidden w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <h1 id="page-title" class="font-headline text-title-lg">Organizer Overview &amp; Analytics</h1>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-secondary dark:text-dark-secondary">Organizer Demo Mode</span>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex items-center justify-center">
+          <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="p-4 sm:p-6 lg:p-8 flex-1 flex flex-col gap-8">
+      <!-- VIEW: Overview & Analytics -->
+      <section id="view-overview" class="org-view flex flex-col gap-8">
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-5"><span class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Total Events</span><div class="font-headline text-headline-md tabular-nums mt-1">8</div></div>
+          <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-5"><span class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Published</span><div class="font-headline text-headline-md text-light-secondary dark:text-dark-secondary tabular-nums mt-1">5</div></div>
+          <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-5"><span class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Pending Approval</span><div class="font-headline text-headline-md text-warning tabular-nums mt-1">2</div></div>
+          <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-5"><span class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Total Registrations</span><div class="font-headline text-headline-md tabular-nums mt-1">1,142</div></div>
+          <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-5 col-span-2 lg:col-span-1"><span class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Seat Utilization</span><div class="font-headline text-headline-md text-light-secondary dark:text-dark-secondary tabular-nums mt-1">89%</div></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-title-lg">Weekly Registration Trend</h2>
+            <div class="flex items-end gap-3 h-40 pt-4">
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-brand-violet rounded-t" style="height: 45%"></div><span class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">W1</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-brand-violet rounded-t" style="height: 62%"></div><span class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">W2</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-brand-violet rounded-t" style="height: 78%"></div><span class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">W3</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-brand-teal rounded-t" style="height: 94%"></div><span class="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">W4</span></div>
+            </div>
+          </div>
+          <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-title-lg">Event Seat Utilization</h2>
+            <div class="flex flex-col gap-3">
+              <div><div class="flex justify-between font-label text-label-sm mb-1"><span>Campus Tech Summit</span><span class="tabular-nums">91%</span></div><div class="h-2 rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated"><div class="h-full bg-brand-teal rounded-full" style="width: 91%"></div></div></div>
+              <div><div class="flex justify-between font-label text-label-sm mb-1"><span>Campus CodeSprint 2026</span><span class="tabular-nums">89%</span></div><div class="h-2 rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated"><div class="h-full bg-brand-teal rounded-full" style="width: 89%"></div></div></div>
+              <div><div class="flex justify-between font-label text-label-sm mb-1"><span>Applied LLM Workshop</span><span class="tabular-nums">72%</span></div><div class="h-2 rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated"><div class="h-full bg-brand-violet rounded-full" style="width: 72%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Create Event (Multi-Step Form) -->
+      <section id="view-create" class="org-view hidden max-w-3xl flex flex-col gap-6">
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">1. Details</span>
+          <span class="px-3 py-1 rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-sm">2. Cover Image</span>
+          <span class="px-3 py-1 rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-sm">3. Schedule</span>
+          <span class="px-3 py-1 rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-sm">4. Venue</span>
+          <span class="px-3 py-1 rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-sm">5. Registration</span>
+          <span class="px-3 py-1 rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-sm">6. Review</span>
+        </div>
+
+        <form id="create-event-form" class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-5">
+          <label class="flex flex-col gap-1"><span class="font-label text-label-md">Event Title</span><input type="text" placeholder="e.g. Distributed Systems Colloquium" class="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3.5 py-2.5 text-body-md"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-md">Description</span><textarea rows="3" placeholder="Describe the event agenda, speakers, and target audience..." class="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3.5 py-2.5 text-body-md"></textarea></label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Category</span><select class="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3 py-2.5 text-body-md"><option>Tech Conference</option><option>AI &amp; ML Workshop</option><option>Hackathon</option></select></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Venue</span><select class="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3 py-2.5 text-body-md"><option>Grand Innovation Hall (450)</option><option>Engineering Atrium (200)</option><option>Engineering Lab 204 (120)</option></select></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Event Date</span><input type="date" value="2026-12-28" class="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3 py-2.5 text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Maximum Seats</span><input type="number" value="150" class="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3 py-2.5 text-body-md tabular-nums"></label>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="submit" class="px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">Submit for Approval (Demo)</button>
+            <button type="button" class="px-4 py-2.5 rounded border border-light-outline dark:border-dark-outline font-label text-label-md">Save Draft</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- VIEW: My Events -->
+      <section id="view-events" class="org-view hidden flex flex-col gap-4">
+        <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead><tr class="border-b border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary"><th class="py-3 px-4 font-label text-label-md">Event</th><th class="py-3 px-4 font-label text-label-md">Venue</th><th class="py-3 px-4 font-label text-label-md">Registrations</th><th class="py-3 px-4 font-label text-label-md">Status</th></tr></thead>
+            <tbody class="divide-y divide-light-outline dark:divide-dark-outline">
+              <tr><td class="py-3.5 px-4 font-headline text-title-md">Annual Campus Tech &amp; Systems Summit</td><td class="py-3.5 px-4 text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Grand Innovation Hall</td><td class="py-3.5 px-4 tabular-nums">412 / 450</td><td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Published</span></td></tr>
+              <tr><td class="py-3.5 px-4 font-headline text-title-md">Embedded Systems &amp; IoT Showcase</td><td class="py-3.5 px-4 text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Engineering Atrium</td><td class="py-3.5 px-4 tabular-nums">0 / 160</td><td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Pending Approval</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: Participants -->
+      <section id="view-participants" class="org-view hidden flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <input type="search" placeholder="Search participant name or department..." class="w-full max-w-sm rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline px-3.5 py-2 text-body-md">
+          <button id="export-csv-btn" type="button" class="px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">Export CSV (Demo)</button>
+        </div>
+        <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead><tr class="border-b border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary"><th class="py-3 px-4 font-label text-label-md">Participant</th><th class="py-3 px-4 font-label text-label-md">Department</th><th class="py-3 px-4 font-label text-label-md">Batch</th><th class="py-3 px-4 font-label text-label-md">Check-in</th></tr></thead>
+            <tbody class="divide-y divide-light-outline dark:divide-dark-outline">
+              <tr><td class="py-3.5 px-4 font-medium">Tariq Al-Mansoor</td><td class="py-3.5 px-4 text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Computer Science</td><td class="py-3.5 px-4 tabular-nums">2026</td><td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Checked In</span></td></tr>
+              <tr><td class="py-3.5 px-4 font-medium">Bilal Ahmed</td><td class="py-3.5 px-4 text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Software Engineering</td><td class="py-3.5 px-4 tabular-nums">2027</td><td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated font-label text-label-sm">Registered</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: QR Check-in -->
+      <section id="view-checkin" class="org-view hidden max-w-xl flex flex-col gap-5">
+        <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-4">
+          <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">Simulated Frontend Check-In</span>
+          <h2 class="font-headline text-title-lg">Verify Demonstration QR Pass</h2>
+          <div class="flex gap-2">
+            <input id="demo-code-input" type="text" value="DEMO-PASS-8492" class="flex-1 rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3.5 py-2.5 text-body-md">
+            <button id="verify-code-btn" type="button" class="px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">Verify</button>
+          </div>
+          <div id="checkin-result" class="p-4 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">
+            Valid Pass · Tariq Al-Mansoor (Demo Verification)
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeIcon = document.getElementById('theme-icon');
+      try { if (localStorage.getItem('eventhub-theme') === 'light') { root.classList.remove('dark'); themeIcon.textContent = 'dark_mode'; } } catch (e) {}
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('eventhub-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      const titles = { overview: 'Organizer Overview & Analytics', create: 'Create Event', events: 'My Events', participants: 'Participants', checkin: 'Demo QR Check-In' };
+      document.querySelectorAll('.org-nav-btn').forEach((btn) => btn.addEventListener('click', () => {
+        const name = btn.getAttribute('data-view');
+        document.querySelectorAll('.org-view').forEach((v) => v.classList.add('hidden'));
+        document.getElementById('view-' + name).classList.remove('hidden');
+        document.getElementById('page-title').textContent = titles[name];
+        document.querySelectorAll('.org-nav-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'org-nav-btn flex items-center gap-3 px-3 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md text-left'
+            : 'org-nav-btn flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:bg-light-surface-card dark:hover:bg-dark-surface-card font-label text-label-md text-left';
+        });
+      }));
+
+      document.getElementById('verify-code-btn').addEventListener('click', () => {
+        const val = document.getElementById('demo-code-input').value.trim().toUpperCase();
+        const res = document.getElementById('checkin-result');
+        if (val === 'DEMO-PASS-8492') {
+          res.textContent = 'Valid Pass · Tariq Al-Mansoor (Demo Verification)';
+          res.className = 'p-4 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md';
+        } else {
+          res.textContent = 'Invalid Demo Code · Try DEMO-PASS-8492';
+          res.className = 'p-4 rounded bg-error text-on-error font-label text-label-md';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
