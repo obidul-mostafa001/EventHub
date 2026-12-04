@@ -24,15 +24,21 @@ npm install
 
 ### 2. Configure Environment Variables
 
-Copy `.env.example` to `.env` and fill in your PostgreSQL (`SQL_*`), JWT, and QR signing secrets:
+Copy `.env.example` to `.env` and configure either **Neon PostgreSQL** (`DATABASE_PROVIDER=neon`) or **Cloud SQL / Standard PostgreSQL** (`DATABASE_PROVIDER=cloudsql`), along with your JWT and QR signing secrets:
 
 ```bash
 cp .env.example .env
 ```
 
-> Note: EventHub uses Drizzle ORM (`src/db/index.ts`, `src/db/config.ts`, `src/db/drizzle.config.ts`) and selects the PostgreSQL provider via `DATABASE_PROVIDER`:
-> - **`DATABASE_PROVIDER=neon`**: Uses `NEON_HOST` (pooled hostname) for runtime queries, `NEON_MIGRATION_HOST` (direct hostname) for Drizzle migrations, `NEON_PORT=5432`, `NEON_DB_NAME`, `NEON_USER`, `NEON_PASSWORD`, `NEON_ADMIN_USER`, `NEON_ADMIN_PASSWORD`, and `NEON_SSL=true` (enforcing `rejectUnauthorized: true`). Never falls back to `SQL_*`.
-> - **`DATABASE_PROVIDER=cloudsql`** (default when omitted in AI Studio): Uses `SQL_HOST`, `SQL_MIGRATION_HOST`, `SQL_PORT`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DB_NAME`, `SQL_ADMIN_USER`, `SQL_ADMIN_PASSWORD`, and `SQL_SSL`.
+EventHub uses Drizzle ORM (`src/db/index.ts`, `src/db/config.ts`, `src/db/drizzle.config.ts`) and selects the PostgreSQL provider via `DATABASE_PROVIDER`:
+
+- **Neon PostgreSQL (`DATABASE_PROVIDER=neon`)**:
+  - **Runtime (`src/db/index.ts`)**: `NEON_HOST` (pooled hostname), `NEON_PORT=5432`, `NEON_DB_NAME`, `NEON_USER`, `NEON_PASSWORD`, `NEON_SSL=true` (enforces TLS with `rejectUnauthorized: true`). Never falls back to `SQL_*`.
+  - **Migrations (`src/db/drizzle.config.ts`)**: `NEON_MIGRATION_HOST` (direct non-pooler hostname), `NEON_PORT=5432`, `NEON_DB_NAME`, `NEON_ADMIN_USER`, `NEON_ADMIN_PASSWORD`, `NEON_SSL=true`.
+  - **Isolated Integration Tests (`npm test`)**: `NEON_TEST_HOST`, `NEON_TEST_DB_NAME`, `NEON_TEST_USER`, `NEON_TEST_PASSWORD` (must target a separate Neon branch or database from production).
+- **Cloud SQL / Standard PostgreSQL (`DATABASE_PROVIDER=cloudsql`, default when omitted)**:
+  - **Runtime**: `SQL_HOST`, `SQL_PORT`, `SQL_DB_NAME`, `SQL_USER`, `SQL_PASSWORD`, `SQL_SSL`.
+  - **Migrations**: `SQL_MIGRATION_HOST` (or `SQL_HOST`), `SQL_PORT`, `SQL_DB_NAME`, `SQL_ADMIN_USER`, `SQL_ADMIN_PASSWORD`, `SQL_SSL`.
 
 ### 3. Push Database Schema & Seed Sample Data
 
@@ -65,7 +71,7 @@ npm run dev
 
 ## Verification & Testing
 
-Run the automated integration & RBAC test suite (Vitest + Supertest against PostgreSQL):
+Run the automated integration & RBAC test suite (Vitest + Supertest against PostgreSQL; uses `NEON_TEST_*` when `DATABASE_PROVIDER=neon`):
 
 ```bash
 npm test
@@ -84,18 +90,20 @@ npm run build
 
 ### Frontend (Vercel)
 
-- Connect the repository to Vercel.
-- `vercel.json` is preconfigured with SPA rewrites so direct links like `/events`, `/organizer`, and `/admin/pending-approvals` resolve cleanly.
-- Set `VITE_API_BASE_URL` to your deployed backend URL (e.g., `https://api.eventhub.university.edu`) when hosting the frontend separately from the Express API.
-
-### Backend (Render / Railway / Cloud Run) + Managed PostgreSQL (Neon / Cloud SQL) + Cloudinary
-
+- Root directory: `.`
 - Build command: `npm run build`
-- Start command: `npm start`
+- Output directory: `dist`
+- `vercel.json` is preconfigured with SPA rewrites so direct links like `/events`, `/organizer`, and `/admin/pending-approvals` resolve cleanly.
+- Set `VITE_API_BASE_URL` to your deployed backend URL (e.g., `https://eventhub-api.onrender.com`, without a trailing slash) when hosting the frontend separately from the Express API.
+
+### Backend (Render / Railway / Cloud Run) + Neon PostgreSQL or Cloud SQL
+
+- Root directory: `.`
+- Build command: `npm ci`
+- Start command: `npm start` (`NODE_ENV=production tsx server.ts`)
 - Configure required environment variables:
-  - `SQL_HOST` (pooled host), `SQL_MIGRATION_HOST` (direct host for migrations), `SQL_PORT=5432`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DB_NAME`, `SQL_ADMIN_USER`, `SQL_ADMIN_PASSWORD`, `SQL_SSL=true`
-  - `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `JWT_ACCESS_TTL=15m`, `JWT_REFRESH_DAYS=7`, `QR_SIGNING_SECRET`
-  - `CLIENT_ORIGIN=https://your-vercel-app.vercel.app`
-  - `COOKIE_SECURE=true` (enables `HttpOnly; Secure; SameSite=None; Partitioned` refresh cookies over HTTPS)
-  - Optional: `CLOUDINARY_*` for persistent media storage and `SMTP_*` for transactional emails
+  - **If using Neon**: `DATABASE_PROVIDER=neon`, `NEON_HOST` (pooled host), `NEON_MIGRATION_HOST` (direct host for migrations), `NEON_PORT=5432`, `NEON_DB_NAME=neondb`, `NEON_USER`, `NEON_PASSWORD`, `NEON_ADMIN_USER`, `NEON_ADMIN_PASSWORD`, `NEON_SSL=true`
+  - **If using Cloud SQL**: `DATABASE_PROVIDER=cloudsql`, `SQL_HOST`, `SQL_MIGRATION_HOST`, `SQL_PORT=5432`, `SQL_DB_NAME`, `SQL_USER`, `SQL_PASSWORD`, `SQL_ADMIN_USER`, `SQL_ADMIN_PASSWORD`, `SQL_SSL=true`
+  - **Security & CORS**: `NODE_ENV=production`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `JWT_ACCESS_TTL=15m`, `JWT_REFRESH_DAYS=7`, `QR_SIGNING_SECRET`, `CLIENT_ORIGIN=https://your-vercel-app.vercel.app`, `APP_URL=https://your-vercel-app.vercel.app`, `COOKIE_SECURE=true` (enables `HttpOnly; Secure; SameSite=None; Partitioned` refresh cookies over HTTPS)
+  - **Optional**: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (recommended on Render for persistent media storage) and `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`
 - Run schema push (`npx drizzle-kit push --config src/db/drizzle.config.ts`) and provision your Superuser via `npm run create-superuser`.
