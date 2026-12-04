@@ -30,7 +30,9 @@ Copy `.env.example` to `.env` and fill in your PostgreSQL (`SQL_*`), JWT, and QR
 cp .env.example .env
 ```
 
-> Note: Cloud SQL / PostgreSQL connections use `SQL_HOST`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DB_NAME`, `SQL_ADMIN_USER`, and `SQL_ADMIN_PASSWORD` with Drizzle ORM (`src/db/index.ts` and `src/db/drizzle.config.ts`).
+> Note: EventHub uses Drizzle ORM (`src/db/index.ts`, `src/db/config.ts`, `src/db/drizzle.config.ts`) and selects the PostgreSQL provider via `DATABASE_PROVIDER`:
+> - **`DATABASE_PROVIDER=neon`**: Uses `NEON_HOST` (pooled hostname) for runtime queries, `NEON_MIGRATION_HOST` (direct hostname) for Drizzle migrations, `NEON_PORT=5432`, `NEON_DB_NAME`, `NEON_USER`, `NEON_PASSWORD`, `NEON_ADMIN_USER`, `NEON_ADMIN_PASSWORD`, and `NEON_SSL=true` (enforcing `rejectUnauthorized: true`). Never falls back to `SQL_*`.
+> - **`DATABASE_PROVIDER=cloudsql`** (default when omitted in AI Studio): Uses `SQL_HOST`, `SQL_MIGRATION_HOST`, `SQL_PORT`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DB_NAME`, `SQL_ADMIN_USER`, `SQL_ADMIN_PASSWORD`, and `SQL_SSL`.
 
 ### 3. Push Database Schema & Seed Sample Data
 
@@ -86,14 +88,14 @@ npm run build
 - `vercel.json` is preconfigured with SPA rewrites so direct links like `/events`, `/organizer`, and `/admin/pending-approvals` resolve cleanly.
 - Set `VITE_API_BASE_URL` to your deployed backend URL (e.g., `https://api.eventhub.university.edu`) when hosting the frontend separately from the Express API.
 
-### Backend (Render / Railway / Cloud Run) + Managed PostgreSQL + Cloudinary
+### Backend (Render / Railway / Cloud Run) + Managed PostgreSQL (Neon / Cloud SQL) + Cloudinary
 
 - Build command: `npm run build`
 - Start command: `npm start`
 - Configure required environment variables:
-  - `SQL_HOST`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DB_NAME`, `SQL_ADMIN_USER`, `SQL_ADMIN_PASSWORD`, `SQL_SSL=true`
-  - `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `QR_SIGNING_SECRET`
+  - `SQL_HOST` (pooled host), `SQL_MIGRATION_HOST` (direct host for migrations), `SQL_PORT=5432`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DB_NAME`, `SQL_ADMIN_USER`, `SQL_ADMIN_PASSWORD`, `SQL_SSL=true`
+  - `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `JWT_ACCESS_TTL=15m`, `JWT_REFRESH_DAYS=7`, `QR_SIGNING_SECRET`
   - `CLIENT_ORIGIN=https://your-vercel-app.vercel.app`
-  - `COOKIE_SECURE=true` and `COOKIE_SAME_SITE=none` (required for cross-origin HttpOnly refresh cookies over HTTPS)
+  - `COOKIE_SECURE=true` (enables `HttpOnly; Secure; SameSite=None; Partitioned` refresh cookies over HTTPS)
   - Optional: `CLOUDINARY_*` for persistent media storage and `SMTP_*` for transactional emails
 - Run schema push (`npx drizzle-kit push --config src/db/drizzle.config.ts`) and provision your Superuser via `npm run create-superuser`.

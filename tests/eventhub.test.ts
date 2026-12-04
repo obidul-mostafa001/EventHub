@@ -2,6 +2,10 @@ import 'dotenv/config';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { eq, inArray } from 'drizzle-orm';
+import {
+  assertIsolatedNeonTestConfig,
+  resolveDatabaseProvider,
+} from '../src/db/config.ts';
 import { db, pool } from '../src/db/index.ts';
 import {
   auditLogs,
@@ -64,6 +68,19 @@ let qrPayload = '';
 
 describe('EventHub End-to-End Integration, RBAC & Concurrency Suite', () => {
   beforeAll(async () => {
+    if (resolveDatabaseProvider(process.env) === 'neon') {
+      const testCfg = assertIsolatedNeonTestConfig(process.env);
+      const liveCheck = await pool.query<{ db: string; usr: string }>(
+        'SELECT current_database() AS db, current_user AS usr',
+      );
+      const connected = liveCheck.rows[0];
+      if (!connected || connected.db !== testCfg.database || connected.usr !== testCfg.user) {
+        throw new Error(
+          `Connected test target mismatch (expected db="${testCfg.database}" user="${testCfg.user}", got db="${connected?.db}" user="${connected?.usr}").`,
+        );
+      }
+    }
+
     // Provision an isolated test Superuser directly in DB (simulating CLI provisioning)
     const suHash = await hashPassword(SUPERUSER_PASSWORD);
     const [su] = await db
