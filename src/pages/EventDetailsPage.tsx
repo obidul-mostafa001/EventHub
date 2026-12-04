@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { SafeImage } from '../components/SafeImage';
 import { useEventHub } from '../context/EventHubContext';
+import type { CampusEvent } from '../types';
 
 export function EventDetailsPage() {
   const {
@@ -7,16 +9,54 @@ export function EventDetailsPage() {
     selectedEventId,
     bookings,
     savedEventIds,
+    user,
+    role,
     theme,
     toggleTheme,
     navigate,
+    fetchEventById,
     registerForEvent,
     cancelBooking,
     toggleSaveEvent,
     openQrModalForEvent,
   } = useEventHub();
 
-  const ev = events.find((e) => e.id === selectedEventId) ?? events[0];
+  const [fetchedEvent, setFetchedEvent] = useState<CampusEvent | null>(null);
+
+  const listMatch = events.find((e) => e.id === selectedEventId);
+  useEffect(() => {
+    let active = true;
+    if (!listMatch && selectedEventId) {
+      void fetchEventById(selectedEventId).then((ev) => {
+        if (active && ev) setFetchedEvent(ev);
+      });
+    } else {
+      setFetchedEvent(null);
+    }
+    return () => {
+      active = false;
+    };
+  }, [listMatch, selectedEventId, fetchEventById]);
+
+  const ev = listMatch ?? fetchedEvent ?? events[0];
+
+  if (!ev) {
+    return (
+      <div className="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center p-6">
+        <div className="text-center flex flex-col gap-3">
+          <span className="font-headline text-title-lg">Loading event details...</span>
+          <button
+            type="button"
+            onClick={() => navigate('events')}
+            className="px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer"
+          >
+            Back to Events
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   const activeBooking = bookings.find((b) => b.eventId === ev.id && b.status === 'Active');
   const isRegistered = Boolean(activeBooking);
   const isSaved = savedEventIds.includes(ev.id);
@@ -24,6 +64,15 @@ export function EventDetailsPage() {
   const seatsRemaining = Math.max(0, ev.capacity - ev.booked);
   const progressPct = Math.min(100, Math.round((ev.booked / ev.capacity) * 100));
   const relatedEvents = events.filter((e) => e.id !== ev.id && e.status === 'Published').slice(0, 3);
+
+  const handlePrimaryClick = () => {
+    if (!user) {
+      navigate('auth');
+      return;
+    }
+    if (isRegistered) openQrModalForEvent(ev.id);
+    else void registerForEvent(ev.id);
+  };
 
   return (
     <div className="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
@@ -54,7 +103,7 @@ export function EventDetailsPage() {
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => toggleSaveEvent(ev.id)}
+              onClick={() => void toggleSaveEvent(ev.id)}
               aria-label={isSaved ? 'Remove bookmark' : 'Save event'}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated cursor-pointer"
             >
@@ -112,21 +161,27 @@ export function EventDetailsPage() {
                 Schedule &amp; Agenda
               </h2>
               <div className="divide-y divide-light-outline dark:divide-dark-outline">
-                {ev.agenda.map((item, idx) => (
-                  <div key={idx} className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                    <span className="sm:col-span-3 font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums">
-                      {item.time}
-                    </span>
-                    <div className="sm:col-span-9 flex flex-col gap-0.5">
-                      <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
-                        {item.title}
+                {ev.agenda.length > 0 ? (
+                  ev.agenda.map((item, idx) => (
+                    <div key={idx} className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                      <span className="sm:col-span-3 font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums">
+                        {item.time}
                       </span>
-                      <span className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-                        {item.speaker}
-                      </span>
+                      <div className="sm:col-span-9 flex flex-col gap-0.5">
+                        <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+                          {item.title}
+                        </span>
+                        <span className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                          {item.speaker}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))
+                ) : (
+                  <p className="py-3 font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                    Full session schedule will be posted by the organizer prior to doors opening.
+                  </p>
+                )}
               </div>
             </section>
 
@@ -186,7 +241,7 @@ export function EventDetailsPage() {
           <aside className="lg:col-span-4 lg:sticky lg:top-24 rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-5">
             <div className="flex flex-col gap-1">
               <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary">
-                Frontend Registration Demo
+                Instant Seat Reservation
               </span>
               <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
                 Reserve Your Seat
@@ -215,7 +270,7 @@ export function EventDetailsPage() {
               <div className="flex items-center justify-between">
                 <span>Status</span>
                 <span className="px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
-                  {isRegistered ? 'Registered' : 'Open'}
+                  {isRegistered ? 'Registered' : seatsRemaining <= 0 ? 'Full' : 'Open'}
                 </span>
               </div>
             </div>
@@ -237,34 +292,45 @@ export function EventDetailsPage() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-2.5 pt-2">
-              <button
-                type="button"
-                onClick={() =>
-                  isRegistered ? openQrModalForEvent(ev.id) : registerForEvent(ev.id)
-                }
-                className={`w-full py-3 rounded font-label text-label-lg hover:opacity-90 cursor-pointer ${
-                  isRegistered
-                    ? 'bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary'
-                    : 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
-                }`}
-              >
-                {isRegistered ? 'View Demo QR Pass' : 'Register Now (Demo)'}
-              </button>
-              {isRegistered && activeBooking && (
+            {role !== 'SUPERUSER' ? (
+              <div className="flex flex-col gap-2.5 pt-2">
                 <button
                   type="button"
-                  onClick={() => cancelBooking(activeBooking.id)}
-                  className="w-full py-2.5 rounded border border-light-outline dark:border-dark-outline text-error font-label text-label-md hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated cursor-pointer"
+                  disabled={!isRegistered && (seatsRemaining <= 0 || ev.status !== 'Published')}
+                  onClick={handlePrimaryClick}
+                  className={`w-full py-3 rounded font-label text-label-lg hover:opacity-90 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                    isRegistered
+                      ? 'bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary'
+                      : 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                  }`}
                 >
-                  Cancel Registration
+                  {isRegistered
+                    ? 'View QR Pass'
+                    : !user
+                      ? 'Sign In to Register'
+                      : seatsRemaining <= 0
+                        ? 'Event Full'
+                        : 'Register Now'}
                 </button>
-              )}
-            </div>
+                {isRegistered && activeBooking && (
+                  <button
+                    type="button"
+                    onClick={() => void cancelBooking(activeBooking.id)}
+                    className="w-full py-2.5 rounded border border-light-outline dark:border-dark-outline text-error font-label text-label-md hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated cursor-pointer"
+                  >
+                    Cancel Registration
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="p-3 rounded bg-light-surface-secondary dark:bg-dark-surface-secondary font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                Signed in as Superuser. Manage this event in the Admin Panel.
+              </div>
+            )}
 
             <p className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-              Simulated frontend booking. Demonstration QR passes are generated locally and are not
-              backend-verified.
+              Your QR entry pass is cryptographically signed upon registration and verified at venue
+              check-in.
             </p>
           </aside>
         </div>
@@ -287,7 +353,7 @@ export function EventDetailsPage() {
                 </div>
                 <div className="p-4 flex flex-col gap-1">
                   <span className="font-label text-label-sm text-light-primary dark:text-dark-on-primary-container">
-                    {rel.filterCategory}
+                    {rel.category}
                   </span>
                   <h3 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
                     {rel.title}

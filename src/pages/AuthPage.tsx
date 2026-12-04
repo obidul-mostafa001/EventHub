@@ -1,44 +1,100 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useEventHub } from '../context/EventHubContext';
+import { ApiError } from '../lib/api';
 
 export function AuthPage() {
-  const { theme, toggleTheme, navigate, switchRole, showToast } = useEventHub();
+  const { theme, toggleTheme, navigate, login, forgotPassword, resetPassword, showToast } =
+    useEventHub();
+
   const [panel, setPanel] = useState<'login' | 'forgot' | 'reset'>('login');
-  const [email, setEmail] = useState('tariq.mansoor@university.edu');
-  const [password, setPassword] = useState('demo1234');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [remember, setRemember] = useState(true);
-  const [loginError, setLoginError] = useState(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
   const [forgotEmail, setForgotEmail] = useState('');
+  const [forgotMessage, setForgotMessage] = useState<string | null>(null);
+  const [resetToken, setResetToken] = useState('');
   const [newPass, setNewPass] = useState('');
   const [confirmNewPass, setConfirmNewPass] = useState('');
+  const [resetError, setResetError] = useState<string | null>(null);
 
-  const handleLoginSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const tokenParam = params.get('token');
+      if (tokenParam) {
+        setResetToken(tokenParam);
+        setPanel('reset');
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || password.length < 6) {
-      setLoginError(true);
+    if (!email.trim() || !password) {
+      setLoginError('Please enter your university email and password.');
       return;
     }
-    setLoginError(false);
-    switchRole('participant', true);
-    showToast('Signed in as Participant (Demo)');
-    navigate('participant');
+    setLoginError(null);
+    setSubmitting(true);
+    try {
+      const loggedIn = await login(email.trim(), password);
+      showToast(`Welcome back, ${loggedIn.fullName}`);
+      if (loggedIn.role === 'SUPERUSER') navigate('admin');
+      else if (loggedIn.role === 'ORGANIZER') navigate('organizer');
+      else navigate('participant');
+    } catch (err) {
+      setLoginError(
+        err instanceof ApiError ? err.message : 'Unable to sign in. Please verify your credentials.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleForgotSubmit = (e: React.FormEvent) => {
+  const handleForgotSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    showToast('Password reset link simulated (Demo)');
-    setPanel('reset');
+    if (!forgotEmail.trim()) return;
+    setSubmitting(true);
+    try {
+      const res = await forgotPassword(forgotEmail.trim());
+      setForgotMessage(res.message);
+      showToast('Password reset instructions processed');
+    } catch (err) {
+      setForgotMessage(err instanceof ApiError ? err.message : 'Request failed.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleResetSubmit = (e: React.FormEvent) => {
+  const handleResetSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!resetToken.trim()) {
+      setResetError('Please enter your password reset token.');
+      return;
+    }
     if (newPass.length < 8 || newPass !== confirmNewPass) {
-      showToast('Ensure new passwords match and are at least 8 characters');
+      setResetError('Passwords must match and be at least 8 characters.');
       return;
     }
-    showToast('Demo password updated');
-    setPanel('login');
+    setResetError(null);
+    setSubmitting(true);
+    try {
+      await resetPassword(resetToken.trim(), newPass, confirmNewPass);
+      showToast('Password updated. Please sign in with your new password.');
+      setNewPass('');
+      setConfirmNewPass('');
+      setPanel('login');
+    } catch (err) {
+      setResetError(err instanceof ApiError ? err.message : 'Password reset failed.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -76,13 +132,13 @@ export function AuthPage() {
         <div className="w-full max-w-md rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-6 sm:p-8 flex flex-col gap-6">
           <div className="flex flex-col gap-1">
             <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary">
-              Frontend Demo Authentication
+              Campus Single Sign-On
             </span>
             <h1 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
-              Access EventHub
+              Sign in to EventHub
             </h1>
             <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-              Simulated client-side login and role preview. Not backed by server authentication.
+              Access your bookings, verified QR passes, organizer tools, or governance console.
             </p>
           </div>
 
@@ -118,12 +174,13 @@ export function AuthPage() {
           {panel === 'login' && (
             <form onSubmit={handleLoginSubmit} className="flex flex-col gap-4" noValidate>
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-md">Email or username</span>
+                <span className="font-label text-label-md">University Email</span>
                 <input
-                  type="text"
+                  type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="tariq.mansoor@university.edu"
+                  placeholder="name@university.edu"
                   className="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3.5 py-2.5 text-body-md focus:border-brand-violet focus:outline-none"
                 />
               </label>
@@ -132,6 +189,7 @@ export function AuthPage() {
                 <div className="relative flex items-center">
                   <input
                     type={showPass ? 'text' : 'password'}
+                    autoComplete="current-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
@@ -151,7 +209,7 @@ export function AuthPage() {
               </label>
               {loginError && (
                 <div role="alert" className="text-body-md text-error">
-                  Please enter both email/username and a password (min 6 characters).
+                  {loginError}
                 </div>
               )}
               <div className="flex items-center justify-between">
@@ -162,7 +220,7 @@ export function AuthPage() {
                     onChange={(e) => setRemember(e.target.checked)}
                     className="rounded border-light-outline dark:border-dark-outline text-brand-violet"
                   />
-                  <span>Remember me</span>
+                  <span>Keep session active</span>
                 </label>
                 <button
                   type="button"
@@ -174,9 +232,10 @@ export function AuthPage() {
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 cursor-pointer"
+                disabled={submitting}
+                className="w-full py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 cursor-pointer disabled:opacity-60"
               >
-                Sign In (Demo)
+                {submitting ? 'Signing In...' : 'Sign In'}
               </button>
             </form>
           )}
@@ -185,7 +244,7 @@ export function AuthPage() {
           {panel === 'forgot' && (
             <form onSubmit={handleForgotSubmit} className="flex flex-col gap-4" noValidate>
               <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-                Enter your university email to simulate sending a password reset link.
+                Enter your university email to receive a time-limited password reset token.
               </p>
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md">Email address</span>
@@ -193,29 +252,54 @@ export function AuthPage() {
                   type="email"
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
-                  placeholder="tariq@university.edu"
+                  placeholder="name@university.edu"
                   className="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3.5 py-2.5 text-body-md"
                 />
               </label>
+              {forgotMessage && (
+                <div className="p-3 rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline text-body-md">
+                  {forgotMessage}
+                </div>
+              )}
               <button
                 type="submit"
-                className="w-full py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg cursor-pointer"
+                disabled={submitting}
+                className="w-full py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg cursor-pointer disabled:opacity-60"
               >
-                Send Reset Link (Demo)
+                {submitting ? 'Sending...' : 'Send Reset Link'}
               </button>
-              <button
-                type="button"
-                onClick={() => setPanel('login')}
-                className="font-label text-label-md text-light-secondary dark:text-dark-secondary cursor-pointer"
-              >
-                Back to Login
-              </button>
+              <div className="flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => setPanel('login')}
+                  className="font-label text-label-md text-light-secondary dark:text-dark-secondary cursor-pointer"
+                >
+                  Back to Login
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPanel('reset')}
+                  className="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:underline cursor-pointer"
+                >
+                  Have a reset token?
+                </button>
+              </div>
             </form>
           )}
 
           {/* Reset Password */}
           {panel === 'reset' && (
             <form onSubmit={handleResetSubmit} className="flex flex-col gap-4" noValidate>
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md">Reset Token</span>
+                <input
+                  type="text"
+                  value={resetToken}
+                  onChange={(e) => setResetToken(e.target.value)}
+                  placeholder="Paste reset token"
+                  className="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3.5 py-2.5 text-body-md"
+                />
+              </label>
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md">New Password</span>
                 <input
@@ -236,53 +320,27 @@ export function AuthPage() {
                   className="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3.5 py-2.5 text-body-md"
                 />
               </label>
+              {resetError && (
+                <div role="alert" className="text-body-md text-error">
+                  {resetError}
+                </div>
+              )}
               <button
                 type="submit"
-                className="w-full py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg cursor-pointer"
+                disabled={submitting}
+                className="w-full py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg cursor-pointer disabled:opacity-60"
               >
-                Update Password (Demo)
+                {submitting ? 'Updating...' : 'Update Password'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPanel('login')}
+                className="font-label text-label-md text-light-secondary dark:text-dark-secondary cursor-pointer"
+              >
+                Back to Login
               </button>
             </form>
           )}
-
-          {/* Quick Demo Role Switcher */}
-          <div className="pt-4 border-t border-light-outline dark:border-dark-outline flex flex-col gap-2">
-            <span className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-              Quick Demo Role Preview
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  switchRole('participant', true);
-                  navigate('participant');
-                }}
-                className="text-center py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary font-label text-label-sm hover:border-brand-violet cursor-pointer"
-              >
-                Participant
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  switchRole('organizer', true);
-                  navigate('organizer');
-                }}
-                className="text-center py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary font-label text-label-sm hover:border-brand-violet cursor-pointer"
-              >
-                Organizer
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  switchRole('admin', true);
-                  navigate('admin');
-                }}
-                className="text-center py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary font-label text-label-sm hover:border-brand-violet cursor-pointer"
-              >
-                Admin
-              </button>
-            </div>
-          </div>
         </div>
       </main>
     </div>

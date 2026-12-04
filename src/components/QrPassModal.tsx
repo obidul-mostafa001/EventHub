@@ -1,10 +1,32 @@
+import { useState } from 'react';
 import { useEventHub } from '../context/EventHubContext';
 import { QrCodeSvg } from './QrCodeSvg';
 
 export function QrPassModal() {
-  const { qrModalBooking, closeQrModal, navigate } = useEventHub();
+  const { qrModalBooking, closeQrModal, navigate, rotatePassToken, showToast } = useEventHub();
+  const [rotating, setRotating] = useState(false);
 
   if (!qrModalBooking) return null;
+
+  const qrValue = qrModalBooking.qrPayload || qrModalBooking.passCode || qrModalBooking.passId;
+
+  const handleCopyToken = async () => {
+    try {
+      await navigator.clipboard.writeText(qrValue);
+      showToast('QR pass token copied to clipboard');
+    } catch {
+      showToast('Copy failed — please select and copy the token manually');
+    }
+  };
+
+  const handleRotate = async () => {
+    setRotating(true);
+    try {
+      await rotatePassToken(qrModalBooking.id);
+    } finally {
+      setRotating(false);
+    }
+  };
 
   return (
     <div
@@ -20,7 +42,7 @@ export function QrPassModal() {
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
             <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary">
-              Frontend Demonstration Pass
+              Verified Digital Event Pass
             </span>
             <h3
               id="qr-modal-title"
@@ -43,14 +65,34 @@ export function QrPassModal() {
 
         <div className="p-6 rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline flex flex-col items-center gap-3">
           <div className="p-3 rounded bg-white">
-            <QrCodeSvg passId={qrModalBooking.passId} size={128} />
+            <QrCodeSvg passId={qrValue} size={136} />
           </div>
           <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
-            {qrModalBooking.passId}
+            {qrModalBooking.passCode || qrModalBooking.passId}
           </span>
           <span className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-center">
-            Simulated frontend pass for UI preview only. Not backend-verified.
+            Cryptographically signed pass. Present at venue check-in; contains no private user
+            data.
           </span>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button
+              type="button"
+              onClick={handleCopyToken}
+              className="px-3 py-1.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card font-label text-label-sm hover:border-brand-violet cursor-pointer"
+            >
+              Copy QR Token
+            </button>
+            {qrModalBooking.status === 'Active' && !qrModalBooking.checkedIn && (
+              <button
+                type="button"
+                disabled={rotating}
+                onClick={handleRotate}
+                className="px-3 py-1.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card font-label text-label-sm hover:border-brand-teal cursor-pointer disabled:opacity-60"
+              >
+                {rotating ? 'Rotating...' : 'Rotate Token'}
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-col gap-1.5 text-body-md font-body text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
@@ -82,7 +124,7 @@ export function QrPassModal() {
           }}
           className="w-full py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change cursor-pointer"
         >
-          Open Participant Dashboard
+          Open My Bookings
         </button>
       </div>
     </div>

@@ -1,7 +1,7 @@
 import { useEventHub } from '../context/EventHubContext';
 
 export function PublicFooter() {
-  const { navigate } = useEventHub();
+  const { navigate, role, user } = useEventHub();
 
   return (
     <footer className="border-t border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-secondary py-10">
@@ -11,7 +11,7 @@ export function PublicFooter() {
             EventHub
           </span>
           <span className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-            University &amp; Enterprise Event Management Platform · Frontend Demonstration
+            University Event Discovery, Registration &amp; Campus Venue Governance
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-6 font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
@@ -29,20 +29,49 @@ export function PublicFooter() {
           >
             Venues
           </button>
-          <button
-            type="button"
-            onClick={() => navigate('organizer')}
-            className="hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer"
-          >
-            Organizer Portal
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('auth')}
-            className="hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer"
-          >
-            Sign In
-          </button>
+          {role === 'ORGANIZER' && (
+            <button
+              type="button"
+              onClick={() => navigate('organizer')}
+              className="hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer"
+            >
+              Organizer Portal
+            </button>
+          )}
+          {role === 'SUPERUSER' && (
+            <button
+              type="button"
+              onClick={() => navigate('admin')}
+              className="hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer"
+            >
+              Admin Panel
+            </button>
+          )}
+          {!user ? (
+            <button
+              type="button"
+              onClick={() => navigate('auth')}
+              className="hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer"
+            >
+              Sign In
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() =>
+                navigate(
+                  role === 'SUPERUSER'
+                    ? 'admin'
+                    : role === 'ORGANIZER'
+                      ? 'organizer'
+                      : 'participant',
+                )
+              }
+              className="hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer"
+            >
+              My Dashboard
+            </button>
+          )}
         </div>
       </div>
     </footer>

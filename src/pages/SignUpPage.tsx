@@ -1,17 +1,9 @@
 import { useState } from 'react';
 import { useEventHub } from '../context/EventHubContext';
+import { ApiError } from '../lib/api';
 
 export function SignUpPage() {
-  const {
-    theme,
-    toggleTheme,
-    navigate,
-    switchRole,
-    updateProfile,
-    profile,
-    submitOrganizerSignupRequest,
-    showToast,
-  } = useEventHub();
+  const { theme, toggleTheme, navigate, register, showToast } = useEventHub();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -23,9 +15,11 @@ export function SignUpPage() {
   const [showPass, setShowPass] = useState(false);
   const [wantsOrganizer, setWantsOrganizer] = useState(false);
   const [orgName, setOrgName] = useState('');
-  const [error, setError] = useState(false);
+  const [orgReason, setOrgReason] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (
       !fullName.trim() ||
@@ -35,34 +29,44 @@ export function SignUpPage() {
       password.length < 8 ||
       password !== confirm
     ) {
-      setError(true);
+      setError('Please complete all required fields and ensure passwords match (minimum 8 characters).');
       return;
     }
-    setError(false);
+    if (wantsOrganizer && !orgName.trim()) {
+      setError('Please enter your Club, Society, or Department name to apply as an Organizer.');
+      return;
+    }
 
-    updateProfile({
-      ...profile,
-      fullName: fullName.trim(),
-      email: email.trim(),
-      mobile: mobile.trim(),
-      department,
-      batch: batch.trim(),
-    });
-
-    if (wantsOrganizer) {
-      submitOrganizerSignupRequest(
-        fullName.trim(),
-        email.trim(),
+    setError(null);
+    setSubmitting(true);
+    try {
+      const res = await register({
+        fullName: fullName.trim(),
+        email: email.trim(),
+        mobile: mobile.trim(),
         department,
-        orgName.trim() || 'Campus Society',
-      );
-      switchRole('organizer', true);
-      showToast('Demo organizer account created & routed to Admin Approval');
-      navigate('organizer');
-    } else {
-      switchRole('participant', true);
-      showToast('Demo participant account created');
+        batch: batch.trim(),
+        password,
+        confirmPassword: confirm,
+        wantsOrganizer,
+        clubName: wantsOrganizer ? orgName.trim() : undefined,
+        reason: wantsOrganizer ? orgReason.trim() || `Organizer application for ${orgName.trim()}` : undefined,
+      });
+
+      if (res.organizerRequest) {
+        showToast(
+          'Participant account created. Your Organizer request is pending Superuser review.',
+        );
+      } else {
+        showToast('Participant account created successfully');
+      }
       navigate('participant');
+    } catch (err) {
+      setError(
+        err instanceof ApiError ? err.message : 'Unable to register account. Please try again.',
+      );
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -101,13 +105,13 @@ export function SignUpPage() {
         <div className="w-full max-w-lg rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-6 sm:p-8 flex flex-col gap-6">
           <div className="flex flex-col gap-1">
             <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary">
-              Frontend Demo Registration
+              Campus Registration
             </span>
             <h1 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
               Create EventHub Account
             </h1>
             <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-              Register with your campus profile and choose whether to apply as an event organizer.
+              Sign up with your campus profile and optionally apply for Organizer privileges.
             </p>
           </div>
 
@@ -236,10 +240,11 @@ export function SignUpPage() {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex flex-col gap-0.5">
                   <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
-                    Do you want to be an Organizer?
+                    Do you want to apply as an Organizer?
                   </span>
                   <span className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-                    Organizers can create campus events, manage attendees, and scan QR passes.
+                    New accounts always start with Participant access; Organizer privileges activate
+                    once approved by a Superuser.
                   </span>
                 </div>
               </div>
@@ -274,7 +279,7 @@ export function SignUpPage() {
                 </button>
               </div>
               {wantsOrganizer && (
-                <div className="flex flex-col gap-1.5 pt-1">
+                <div className="flex flex-col gap-2.5 pt-1">
                   <label className="flex flex-col gap-1">
                     <span className="font-label text-label-sm">
                       Club, Society, or Department Name
@@ -287,25 +292,34 @@ export function SignUpPage() {
                       className="rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline px-3 py-2 text-body-md"
                     />
                   </label>
-                  <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary">
-                    Organizer access is simulated in demo mode and routed to Admin Approval.
-                  </span>
+                  <label className="flex flex-col gap-1">
+                    <span className="font-label text-label-sm">
+                      Brief Purpose / Planned Events
+                    </span>
+                    <input
+                      type="text"
+                      value={orgReason}
+                      onChange={(e) => setOrgReason(e.target.value)}
+                      placeholder="e.g. Monthly technical workshops & campus hackathon"
+                      className="rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline px-3 py-2 text-body-md"
+                    />
+                  </label>
                 </div>
               )}
             </div>
 
             {error && (
               <div role="alert" className="text-body-md text-error">
-                Please complete all required fields and ensure passwords match (minimum 8
-                characters).
+                {error}
               </div>
             )}
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg mt-1 cursor-pointer"
+              disabled={submitting}
+              className="w-full py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg mt-1 cursor-pointer disabled:opacity-60"
             >
-              Create Demo Account
+              {submitting ? 'Creating Account...' : 'Create Account'}
             </button>
           </form>
 

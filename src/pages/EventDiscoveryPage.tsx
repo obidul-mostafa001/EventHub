@@ -9,7 +9,11 @@ const PAGE_SIZE = 6;
 export function EventDiscoveryPage() {
   const {
     events,
+    categories,
+    venues,
     bookings,
+    user,
+    role,
     discoveryCategoryPreset,
     discoveryVenuePreset,
     navigate,
@@ -44,8 +48,20 @@ export function EventDiscoveryPage() {
     ) {
       return false;
     }
-    if (categoryFilter !== 'all' && ev.filterCategory !== categoryFilter) return false;
-    if (venueFilter !== 'all' && !ev.venue.includes(venueFilter)) return false;
+    if (
+      categoryFilter !== 'all' &&
+      ev.categoryId !== categoryFilter &&
+      !ev.filterCategory.toLowerCase().includes(categoryFilter.toLowerCase())
+    ) {
+      return false;
+    }
+    if (
+      venueFilter !== 'all' &&
+      ev.venueId !== venueFilter &&
+      !ev.venue.toLowerCase().includes(venueFilter.toLowerCase())
+    ) {
+      return false;
+    }
     if (dateFilter !== 'all' && ev.dateWindow !== dateFilter) return false;
     if (quickMode === 'free' && !ev.free) return false;
     if (quickMode === 'popular' && !ev.popular) return false;
@@ -65,6 +81,15 @@ export function EventDiscoveryPage() {
   const isEventBooked = (eventId: string) =>
     bookings.some((b) => b.eventId === eventId && b.status === 'Active');
 
+  const handleAction = (eventId: string) => {
+    if (!user) {
+      navigate('auth');
+      return;
+    }
+    if (isEventBooked(eventId)) openQrModalForEvent(eventId);
+    else void registerForEvent(eventId);
+  };
+
   const resetAll = () => {
     setSearch('');
     setCategoryFilter('all');
@@ -80,7 +105,6 @@ export function EventDiscoveryPage() {
       <PublicHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-8">
-        {/* Page Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
@@ -145,12 +169,11 @@ export function EventDiscoveryPage() {
                 className="w-full rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3 py-2.5 text-body-md text-light-on-surface dark:text-dark-on-surface"
               >
                 <option value="all">All Categories</option>
-                <option value="Tech Conference">Tech Conference</option>
-                <option value="AI & ML">AI &amp; ML Workshop</option>
-                <option value="Hackathon">Programming Competition</option>
-                <option value="Entrepreneurship">Entrepreneurship</option>
-                <option value="Science Expo">Science Exhibition</option>
-                <option value="Career">Career Development</option>
+                {categories.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.name}
+                  </option>
+                ))}
               </select>
             </div>
             <div className="md:col-span-2">
@@ -164,10 +187,11 @@ export function EventDiscoveryPage() {
                 className="w-full rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3 py-2.5 text-body-md text-light-on-surface dark:text-dark-on-surface"
               >
                 <option value="all">All Venues</option>
-                <option value="Grand Innovation Hall">Grand Innovation Hall</option>
-                <option value="Engineering Atrium">Engineering Atrium</option>
-                <option value="Engineering Lab 204">Engineering Lab 204</option>
-                <option value="Business Auditorium B">Business Auditorium B</option>
+                {venues.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.name}
+                  </option>
+                ))}
               </select>
             </div>
             <div className="md:col-span-2">
@@ -259,7 +283,7 @@ export function EventDiscoveryPage() {
                             {ev.category}
                           </span>
                           <span className="px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
-                            {isReg ? 'Registered' : 'Open'}
+                            {isReg ? 'Registered' : left <= 0 ? 'Full' : 'Open'}
                           </span>
                         </div>
                         <h2 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
@@ -299,19 +323,24 @@ export function EventDiscoveryPage() {
                       </div>
                     </div>
                     <footer className="px-5 py-4 border-t border-light-outline dark:border-dark-outline flex items-center justify-between gap-2 bg-light-surface-secondary dark:bg-dark-surface-secondary">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          isReg ? openQrModalForEvent(ev.id) : registerForEvent(ev.id)
-                        }
-                        className={`px-4 py-2 rounded font-label text-label-md hover:opacity-90 cursor-pointer ${
-                          isReg
-                            ? 'bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary'
-                            : 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
-                        }`}
-                      >
-                        {isReg ? 'View Pass' : 'Register'}
-                      </button>
+                      {role !== 'SUPERUSER' ? (
+                        <button
+                          type="button"
+                          disabled={!isReg && left <= 0}
+                          onClick={() => handleAction(ev.id)}
+                          className={`px-4 py-2 rounded font-label text-label-md hover:opacity-90 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                            isReg
+                              ? 'bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary'
+                              : 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                          }`}
+                        >
+                          {isReg ? 'View Pass' : left <= 0 ? 'Full' : 'Register'}
+                        </button>
+                      ) : (
+                        <span className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                          Published
+                        </span>
+                      )}
                       <button
                         type="button"
                         onClick={() => navigate('event-details', { eventId: ev.id })}

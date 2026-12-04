@@ -1,0 +1,1625 @@
+# EVENTHUB — COMPLETE BACKEND DEVELOPMENT AND FRONTEND INTEGRATION
+
+## PROJECT REPOSITORY
+
+GitHub: [https://github.com/obidul-mostafa001/EventHub](https://github.com/obidul-mostafa001/EventHub)
+
+Project: EventHub — University Event Management System.
+
+The existing React frontend is already developed. Your responsibility is to implement a complete, secure backend and connect it to the existing frontend.
+
+The final deliverable must be a fully functional full-stack application.
+
+---
+
+# PART 1 — PROJECT INSPECTION AND PRESERVATION
+
+## 1. Inspect the Existing Repository
+
+Before making any changes, inspect the complete GitHub repository.
+
+Pay special attention to:
+
+- package.json
+- src/App.tsx
+- src/context/EventHubContext.tsx
+- src/types.ts
+- src/data/seed.ts
+- src/pages/
+- src/components/
+- Existing navigation and routing.
+- Existing authentication pages.
+- Participant Dashboard.
+- Organizer Dashboard.
+- Admin Dashboard.
+- Event discovery and event details.
+- Venue pages.
+- QR Pass components.
+- Existing localStorage functionality.
+
+Understand the current frontend data models, available functionality, and UI interactions before designing the backend.
+
+Do not assume every frontend operation is already implemented correctly. Verify the actual source code.
+
+## 2. Preserve the Existing Frontend
+
+CRITICAL REQUIREMENTS:
+
+1. Do not redesign the homepage.
+2. Do not change the existing visual identity.
+3. Do not replace the website with a new template.
+4. Do not delete working frontend components.
+5. Do not unnecessarily recreate the React project.
+6. Preserve existing colors, typography, images, animations, spacing, layouts, and responsive design.
+7. Preserve existing frontend routing.
+8. Connect existing buttons, forms, tables, and dashboard interactions to real backend APIs.
+9. Replace mock data with real database data.
+10. Maintain the existing user experience.
+
+The existing frontend is the source of truth for UI design.
+
+If any existing frontend feature conflicts with the access-control requirements below, the access-control requirements take priority.
+
+---
+
+# PART 2 — TECHNOLOGY STACK
+
+Use the following technology stack:
+
+### Backend
+
+- Node.js
+- Express.js
+- TypeScript
+
+### Database
+
+- PostgreSQL
+
+### ORM
+
+- Prisma ORM
+
+### Authentication
+
+- JWT access tokens.
+- Refresh tokens.
+- Secure HTTP-only cookies.
+- bcrypt or bcryptjs password hashing.
+
+### Validation
+
+- Zod.
+
+### Security
+
+- Helmet.
+- Rate limiting.
+- CORS configuration.
+- Server-side RBAC.
+- Secure cookie settings.
+- CSRF protection appropriate to the cookie-based authentication strategy.
+
+### Image storage
+
+- Multer.
+- Cloudinary for production image storage.
+- Local uploads during development.
+
+### Email
+
+- Nodemailer with SMTP.
+
+### Testing
+
+- Vitest or Jest.
+- Supertest.
+
+Use TypeScript for the backend.
+
+Do not use Django, Laravel, or PHP.
+
+---
+
+# PART 3 — USER ROLES AND STRICT PERMISSIONS
+
+This section contains critical business rules. Follow them exactly.
+
+The system has three real authenticated roles:
+
+1. PARTICIPANT
+2. ORGANIZER
+3. SUPERUSER
+
+Do not create a separate ordinary ADMIN role.
+
+The Admin Panel belongs exclusively to SUPERUSER accounts.
+
+## 3.1 PARTICIPANT
+
+Participants can:
+
+- Register.
+- Log in and log out.
+- Browse published events.
+- Search and filter events.
+- View event details.
+- Register for events.
+- Cancel eligible registrations.
+- View My Bookings.
+- View registration history.
+- View QR passes.
+- Save and unsave events.
+- Download calendar information.
+- View notifications.
+- Manage their profile.
+- Submit a request to become an Organizer.
+
+Participants CANNOT:
+
+- Create events.
+- Host events.
+- Access the Create Event page.
+- See the Host an Event navigation item.
+- Access organizer event-management functionality.
+- Add venues.
+- Manage venues.
+- Access the Admin Panel.
+- Access administrative APIs.
+
+This is a strict restriction.
+
+Do not show a Create Event button or Host an Event action to a participant.
+
+A participant who wants to host an event must first request Organizer access.
+
+Until the request is approved, the user remains a PARTICIPANT.
+
+## 3.2 ORGANIZER
+
+An Organizer is an approved user with permission to host university events.
+
+Organizers can:
+
+- Browse events.
+- Register for events as participants if eligible.
+- View their own bookings.
+- Create new events.
+- Host events.
+- Save event drafts.
+- Edit their own events.
+- Submit events for approval.
+- View event approval status.
+- Manage their own published events.
+- View their event participants.
+- Export participant information as CSV.
+- View event analytics.
+- Manage event check-ins.
+- Add new venue proposals.
+- View the status of their venue submissions.
+
+Organizers CANNOT:
+
+- Access the Admin Panel.
+- Approve their own events.
+- Approve Organizer requests.
+- Manage other organizers' events.
+- Manage all platform users.
+- Change their own role to SUPERUSER.
+- Change their own role through a frontend request.
+- Modify another organizer's venue submissions.
+- Access administrative APIs.
+
+### Strict event ownership rule
+
+Every event must have an authenticated organizer as its owner.
+
+When creating an event, the backend must derive `organizerId` from the authenticated user.
+
+Never trust an `organizerId` submitted by the frontend.
+
+An Organizer can edit or delete only their own eligible events.
+
+## 3.3 SUPERUSER
+
+SUPERUSER has full administrative access.
+
+Only SUPERUSER accounts can access the Admin Panel.
+
+Superusers can:
+
+- View platform-wide statistics.
+- Manage all participants.
+- Manage all organizers.
+- Suspend and reactivate accounts.
+- Approve or reject Organizer requests.
+- Approve and reject events.
+- Manage all published events.
+- Feature and unfeature events.
+- Cancel events.
+- Edit event information for administrative purposes.
+- Add venues.
+- Edit venues.
+- Activate or deactivate venues.
+- Delete venues when safe.
+- Approve or reject organizer-submitted venues.
+- Manage categories.
+- View all bookings and registrations.
+- View all check-in records.
+- View platform analytics.
+- Manage platform settings.
+- View audit logs.
+- Manage platform-wide notifications.
+
+IMPORTANT:
+
+Superusers may administratively manage existing events, but event hosting and normal event creation remain exclusively Organizer responsibilities.
+
+Do not give Superusers a normal Host an Event action.
+
+Every event must still have an actual Organizer as its owner.
+
+---
+
+# PART 4 — ORGANIZER APPLICATION AND APPROVAL
+
+## 4. Implement the Organizer Request Workflow
+
+A new user is always registered as PARTICIPANT by default.
+
+A participant may submit an Organizer application.
+
+The workflow must be:
+
+1. User registers.
+2. User becomes PARTICIPANT.
+3. User submits an Organizer request.
+4. Backend saves the request as PENDING.
+5. Superuser receives a notification.
+6. Superuser reviews the application.
+7. Superuser approves or rejects the application.
+8. If approved, the user's role becomes ORGANIZER.
+9. The user can now access the Organizer Dashboard and Host an Event functionality.
+10. If rejected, the user remains PARTICIPANT.
+
+The frontend should display:
+
+- Request submitted.
+- Pending approval.
+- Approved.
+- Rejected.
+
+Prevent users from repeatedly submitting duplicate active applications.
+
+Only a SUPERUSER can approve or reject applications.
+
+Record the reviewer and review time.
+
+---
+
+# PART 5 — SUPERUSER-ONLY ADMIN PANEL
+
+## 5. Critical Security Requirement
+
+The Admin Panel must be accessible exclusively to authenticated SUPERUSER accounts.
+
+It must not be accessible to:
+
+- Guests.
+- Participants.
+- Organizers.
+- Suspended accounts.
+- Users attempting to manipulate frontend state.
+
+Protect every admin route.
+
+Protected frontend routes include:
+
+- /admin
+- /admin/users
+- /admin/events
+- /admin/pending-approvals
+- /admin/organizer-requests
+- /admin/venues
+- /admin/categories
+- /admin/registrations
+- /admin/checkins
+- /admin/analytics
+- /admin/settings
+- /admin/audit-logs
+
+If a user without SUPERUSER privileges attempts to access any admin route:
+
+- Block the page.
+- Display an appropriate unauthorized message.
+- Redirect them to their own dashboard.
+
+Do not rely on frontend route protection alone.
+
+## 5.1 Backend Authorization
+
+Implement:
+
+- authenticateUser
+- requireSuperuser
+
+Every `/api/v1/admin/*` endpoint must require both authentication and SUPERUSER authorization.
+
+Return:
+
+- HTTP 401 for unauthenticated requests.
+- HTTP 403 for authenticated non-superusers.
+
+Never accept a role provided by the frontend as proof of authorization.
+
+Always read the user's actual role from trusted backend authentication and database state.
+
+## 5.2 Superuser Creation
+
+There must be no public Superuser registration.
+
+Create the initial SUPERUSER using a secure backend CLI command.
+
+Never hardcode production credentials.
+
+Do not allow normal participants or organizers to promote themselves.
+
+If a Superuser management feature is provided, it must require explicit Superuser authorization, reauthentication, and audit logging.
+
+Prevent accidental removal or suspension of the last active Superuser.
+
+---
+
+# PART 6 — EVENT HOSTING AND CREATION
+
+## 6. Exclusive Event Hosting
+
+Only ORGANIZER accounts can create and host events.
+
+Participants must not be allowed to:
+
+- Create events.
+- Submit events.
+- Edit events.
+- Delete events.
+- Access event creation APIs.
+
+Guests must not have event creation access either.
+
+The frontend must display the Host an Event navigation item and Create Event buttons only to authenticated ORGANIZER accounts.
+
+Participants should instead see an optional "Request Organizer Access" action.
+
+When the role changes from PARTICIPANT to ORGANIZER after approval, the Host an Event navigation item becomes available.
+
+The backend must enforce the same restrictions even when users directly call APIs.
+
+## 6.1 Event Lifecycle
+
+Implement these event statuses:
+
+- DRAFT
+- PENDING_APPROVAL
+- PUBLISHED
+- REJECTED
+- CANCELLED
+- COMPLETED
+
+Workflow:
+
+1. Organizer creates an event.
+2. Organizer saves it as DRAFT or submits it.
+3. Submitted event becomes PENDING_APPROVAL.
+4. Superuser reviews the event.
+5. Superuser approves or rejects it.
+6. Approved event can become PUBLISHED according to platform settings.
+7. Rejected event remains unpublished.
+8. Organizer may update and resubmit a rejected event according to the moderation rules.
+9. Past events become COMPLETED when appropriate.
+
+Only published events should appear in public event discovery.
+
+A user must never be able to publish an event simply by changing a frontend status field.
+
+## 6.2 Event Information
+
+Support:
+
+- Event title.
+- Short description.
+- Full description.
+- Cover image.
+- Category.
+- Venue.
+- Date.
+- Start time.
+- End time.
+- Registration deadline.
+- Maximum capacity.
+- Free or paid indicator.
+- Agenda.
+- Speakers.
+- Organizer information.
+- Approval status.
+- Publication status.
+
+The existing frontend does not have a confirmed payment checkout workflow.
+
+Do not introduce a payment gateway or paid-ticket checkout as part of this task.
+
+---
+
+# PART 7 — VENUE MANAGEMENT
+
+## 7. Important Venue Permission Requirement
+
+Both ORGANIZER and SUPERUSER must be able to add venues.
+
+PARTICIPANT must not be able to add venues.
+
+Implement different permissions and approval behavior for the two authorized roles.
+
+### 7.1 Superuser Venue Management
+
+SUPERUSER can:
+
+- Add a venue.
+- Edit any venue.
+- Activate a venue.
+- Deactivate a venue.
+- Delete a venue when there are no conflicting historical dependencies.
+- Approve organizer-submitted venues.
+- Reject organizer-submitted venues.
+- View all venue records.
+
+A venue created directly by SUPERUSER may become ACTIVE immediately after validation.
+
+### 7.2 Organizer Venue Submission
+
+ORGANIZER can:
+
+- Open Add Venue.
+- Enter venue information.
+- Upload a venue image.
+- Submit a new venue.
+- View their submitted venues.
+- View approval status.
+- Edit their pending submission.
+- Withdraw their pending submission when permitted.
+
+An organizer-created venue must initially have status PENDING_APPROVAL.
+
+A Superuser must approve the venue before it becomes an active shared venue selectable for event creation.
+
+After approval, the venue becomes ACTIVE and is available to authorized organizers.
+
+Organizers must not modify or delete another organizer's venue submissions.
+
+Organizers must not activate their own pending venue.
+
+### 7.3 Venue Fields
+
+Include:
+
+- Venue name.
+- Location.
+- Building or zone.
+- Capacity.
+- Description.
+- Facilities.
+- Venue image.
+- Active status.
+- Submission status.
+- Created by.
+- Approved by.
+- Created date.
+- Updated date.
+
+Venue statuses:
+
+- PENDING_APPROVAL
+- ACTIVE
+- REJECTED
+- INACTIVE
+
+### 7.4 Venue Conflict Prevention
+
+Before allowing an event to use a venue:
+
+- Venue must be ACTIVE.
+- Event capacity must not exceed venue capacity.
+- Event end time must be later than event start time.
+- Venue must not have an overlapping approved event.
+- Organizer must be authorized to use the venue.
+
+Perform conflict checks on the backend.
+
+Do not rely on frontend validation alone.
+
+---
+
+# PART 8 — DASHBOARD SIDEBAR CONTROLS
+
+## 8. Important UI Requirement: Close, Reopen and Collapse Sidebar
+
+The current frontend has dashboard sidebars, including the Participant Dashboard where items such as My Bookings appear.
+
+I want a proper sidebar control across every dashboard where a sidebar exists.
+
+Implement this for:
+
+- Participant Dashboard.
+- Organizer Dashboard.
+- Superuser Admin Panel.
+
+### Desktop behavior
+
+Provide a visible sidebar control.
+
+Users must be able to:
+
+1. Close or hide the sidebar completely.
+2. Reopen the sidebar using a visible menu button.
+3. Collapse the sidebar into a compact icon-only version where appropriate.
+4. Expand it again to show icons and labels.
+
+When the sidebar closes:
+
+- Main content must use the newly available screen space.
+- No content should overlap the sidebar.
+- The header must remain properly aligned.
+- The page must remain responsive.
+
+### Mobile behavior
+
+On mobile:
+
+- Sidebar should work as a navigation drawer.
+- Include a visible close (X) button.
+- A hamburger/menu button must reopen it.
+- Tapping outside the drawer should close it.
+- Navigation should automatically close the drawer after selecting an item.
+
+### State persistence
+
+Remember the preferred sidebar collapsed or expanded state using localStorage.
+
+This preference is only frontend UI state and does not require a backend API.
+
+### UI quality
+
+Use smooth but subtle transitions.
+
+Maintain the existing EventHub design language.
+
+Do not modify the core dashboard layout unnecessarily.
+
+Do not permanently remove sidebar navigation.
+
+Every sidebar item must remain reachable, even when the sidebar is collapsed.
+
+---
+
+# PART 9 — DATABASE DESIGN
+
+## 9. PostgreSQL and Prisma
+
+Create a robust PostgreSQL database using Prisma ORM.
+
+Use the following models.
+
+### User
+
+Fields:
+
+- id
+- fullName
+- email (unique)
+- passwordHash
+- mobile
+- department
+- batch
+- role
+- accountStatus
+- emailVerified
+- createdAt
+- updatedAt
+
+Roles:
+
+- PARTICIPANT
+- ORGANIZER
+- SUPERUSER
+
+Account status:
+
+- ACTIVE
+- SUSPENDED
+
+### Event
+
+Fields:
+
+- id
+- title
+- shortDescription
+- fullDescription
+- categoryId
+- organizerId
+- venueId
+- coverImage
+- startAt
+- endAt
+- registrationDeadline
+- capacity
+- isFree
+- status
+- isFeatured
+- createdAt
+- updatedAt
+
+Every event must have a valid organizer owner.
+
+### Venue
+
+Fields:
+
+- id
+- name
+- location
+- zone
+- capacity
+- description
+- features
+- image
+- status
+- createdBy
+- approvedBy
+- createdAt
+- updatedAt
+
+### Category
+
+Fields:
+
+- id
+- name
+- slug
+- description
+- active
+- createdAt
+
+### Registration
+
+Fields:
+
+- id
+- eventId
+- userId
+- passCode
+- qrTokenHash
+- status
+- registeredAt
+- cancelledAt
+- checkedInAt
+- checkedInBy
+- createdAt
+- updatedAt
+
+Statuses:
+
+- ACTIVE
+- CANCELLED
+- CHECKED_IN
+
+Create a unique constraint on eventId and userId.
+
+### RegistrationHistory
+
+Fields:
+
+- id
+- registrationId
+- previousStatus
+- newStatus
+- changedBy
+- reason
+- createdAt
+
+### OrganizerRequest
+
+Fields:
+
+- id
+- userId
+- reason
+- status
+- reviewedBy
+- reviewedAt
+- createdAt
+
+Statuses:
+
+- PENDING
+- APPROVED
+- REJECTED
+
+### Notification
+
+Fields:
+
+- id
+- userId
+- title
+- message
+- type
+- isRead
+- relatedEventId
+- createdAt
+
+### CheckIn
+
+Fields:
+
+- id
+- registrationId
+- eventId
+- participantId
+- checkedInBy
+- checkedInAt
+
+Prevent duplicate check-ins.
+
+### SavedEvent
+
+Fields:
+
+- id
+- userId
+- eventId
+- createdAt
+
+Prevent duplicate saved events.
+
+### AuditLog
+
+Fields:
+
+- id
+- superuserId
+- action
+- resourceType
+- resourceId
+- description
+- metadata
+- createdAt
+
+### PlatformSettings
+
+Include:
+
+- platformName
+- defaultTimezone
+- requireAdminApproval
+- cancellationPolicy
+- autoGenerateQrPasses
+- other required platform settings.
+
+Add proper foreign keys, unique constraints, indexes, and deletion policies.
+
+---
+
+# PART 10 — AUTHENTICATION AND SECURITY
+
+## 10. Registration
+
+Connect the existing Sign Up page.
+
+Fields:
+
+- Full name.
+- Email.
+- Mobile.
+- Department.
+- Batch.
+- Password.
+- Confirm password.
+
+All public registrations must receive PARTICIPANT role.
+
+Never accept a SUPERUSER or ORGANIZER role from public signup data.
+
+Organizer applications must use the separate approval workflow.
+
+Hash passwords using bcrypt.
+
+## 10.1 Login and Authentication
+
+Implement:
+
+- POST /api/v1/auth/register
+- POST /api/v1/auth/login
+- POST /api/v1/auth/logout
+- POST /api/v1/auth/refresh
+- GET /api/v1/auth/me
+- POST /api/v1/auth/forgot-password
+- POST /api/v1/auth/reset-password
+
+Use secure access and refresh token handling.
+
+Use HTTP-only cookies for refresh tokens.
+
+Do not store authentication tokens in localStorage.
+
+## 10.2 Authorization Middleware
+
+Implement reusable middleware for:
+
+- authenticateUser
+- requireParticipant
+- requireOrganizer
+- requireSuperuser
+- requireActiveAccount
+
+Check ownership on event and venue operations.
+
+A participant cannot access organizer APIs merely by manually changing the URL.
+
+An organizer cannot access Superuser APIs.
+
+A user cannot change roles by modifying browser storage.
+
+---
+
+# PART 11 — EVENT API ENDPOINTS
+
+Public:
+
+- GET /api/v1/events
+- GET /api/v1/events/\:id
+- GET /api/v1/events/featured
+- GET /api/v1/categories
+
+Support search, sorting, filtering, and pagination.
+
+Organizer only:
+
+- POST /api/v1/organizer/events
+- GET /api/v1/organizer/events
+- PATCH /api/v1/organizer/events/\:id
+- DELETE /api/v1/organizer/events/\:id
+- POST /api/v1/organizer/events/\:id/submit
+- GET /api/v1/organizer/events/\:id/participants
+- GET /api/v1/organizer/events/\:id/analytics
+
+Superuser only:
+
+- GET /api/v1/admin/events
+- GET /api/v1/admin/events/pending
+- POST /api/v1/admin/events/\:id/approve
+- POST /api/v1/admin/events/\:id/reject
+- PATCH /api/v1/admin/events/\:id/status
+- PATCH /api/v1/admin/events/\:id/featured
+
+Enforce ownership and permissions on every endpoint.
+
+---
+
+# PART 12 — VENUE API ENDPOINTS
+
+Public:
+
+- GET /api/v1/venues
+- GET /api/v1/venues/\:id
+
+Organizer:
+
+- POST /api/v1/organizer/venues
+- GET /api/v1/organizer/venues
+- PATCH /api/v1/organizer/venues/\:id
+- DELETE /api/v1/organizer/venues/\:id
+- POST /api/v1/organizer/venues/\:id/submit
+
+Organizer deletion or editing must only affect that organizer's pending submissions.
+
+Superuser:
+
+- POST /api/v1/admin/venues
+- GET /api/v1/admin/venues
+- PATCH /api/v1/admin/venues/\:id
+- DELETE /api/v1/admin/venues/\:id
+- POST /api/v1/admin/venues/\:id/approve
+- POST /api/v1/admin/venues/\:id/reject
+
+Organizer and Superuser venue creation must use different authorization and approval workflows.
+
+---
+
+# PART 13 — REGISTRATION AND BOOKING SYSTEM
+
+Connect the existing My Bookings, Register, Cancel Booking, and QR Pass functionality.
+
+Endpoints:
+
+- POST /api/v1/events/\:eventId/register
+- GET /api/v1/me/bookings
+- GET /api/v1/bookings/\:id
+- POST /api/v1/bookings/\:id/cancel
+- GET /api/v1/bookings/\:id/pass
+
+Before registering, validate:
+
+- User is authenticated.
+- Account is active.
+- Event exists.
+- Event is published.
+- Registration deadline is valid.
+- Event has available seats.
+- Event has not started.
+- User does not already have an active booking.
+
+Use transactions to prevent overbooking.
+
+Cancellation must follow server-side platform policy.
+
+Preserve registration history.
+
+Use real database data for all booking screens.
+
+---
+
+# PART 14 — SECURE QR PASS AND CHECK-IN
+
+Generate a unique, cryptographically secure QR token for each valid registration.
+
+Store only a hash of the token.
+
+Do not encode private personal information inside QR codes.
+
+Implement:
+
+- Generate pass.
+- Get pass.
+- Verify pass.
+- Confirm check-in.
+- Prevent duplicate check-in.
+- Handle cancelled passes.
+- Revoke and rotate tokens when required.
+
+Endpoints:
+
+- GET /api/v1/bookings/\:id/pass
+- POST /api/v1/checkins/verify
+- POST /api/v1/checkins/confirm
+- GET /api/v1/events/\:eventId/checkins
+
+Only an event's authorized Organizer or a Superuser may check in participants for that event.
+
+Return appropriate statuses:
+
+- VALID.
+- ALREADY_CHECKED_IN.
+- CANCELLED.
+- INVALID.
+- UNAUTHORIZED.
+
+Use transactions to prevent concurrent duplicate check-ins.
+
+---
+
+# PART 15 — PARTICIPANT DASHBOARD
+
+Connect the existing Participant Dashboard.
+
+Endpoints:
+
+- GET /api/v1/me/dashboard
+- GET /api/v1/me/bookings
+- GET /api/v1/me/saved-events
+- POST /api/v1/me/saved-events/\:eventId
+- DELETE /api/v1/me/saved-events/\:eventId
+- GET /api/v1/me/notifications
+- PATCH /api/v1/me/notifications/\:id/read
+- PATCH /api/v1/me/notifications/read-all
+- GET /api/v1/me/profile
+- PATCH /api/v1/me/profile
+- POST /api/v1/me/organizer-request
+- GET /api/v1/me/organizer-request
+
+The Host an Event button must not appear in this dashboard.
+
+Instead, show the Organizer request option when appropriate.
+
+Display real database statistics for:
+
+- Active bookings.
+- Upcoming events.
+- Completed events.
+- Cancelled bookings.
+- Saved events.
+- Notifications.
+
+---
+
+# PART 16 — ORGANIZER DASHBOARD
+
+Connect the existing Organizer Dashboard.
+
+Endpoints:
+
+- GET /api/v1/organizer/dashboard
+- GET /api/v1/organizer/events
+- GET /api/v1/organizer/events/\:id/analytics
+- GET /api/v1/organizer/events/\:id/participants
+- GET /api/v1/organizer/events/\:id/participants/export
+- GET /api/v1/organizer/events/\:id/checkins
+
+Display:
+
+- Total events.
+- Published events.
+- Pending events.
+- Draft events.
+- Total registrations.
+- Attendance statistics.
+- Seat utilization.
+- Registration trends.
+
+Only show events owned by the authenticated Organizer.
+
+Include Add Venue functionality for the Organizer.
+
+Display each submitted venue's approval status.
+
+---
+
+# PART 17 — SUPERUSER ADMIN DASHBOARD
+
+Connect the existing Admin Dashboard.
+
+Every endpoint in this section must require SUPERUSER access.
+
+### Admin Overview
+
+- GET /api/v1/admin/dashboard
+
+Display:
+
+- Total members.
+- Total participants.
+- Total organizers.
+- Total events.
+- Pending events.
+- Total venues.
+- Active bookings.
+- Cancelled bookings.
+- Registration trends.
+- Popular categories.
+- Venue utilization.
+- Organizer activity.
+
+### User Management
+
+- GET /api/v1/admin/users
+- GET /api/v1/admin/users/\:id
+- PATCH /api/v1/admin/users/\:id
+- PATCH /api/v1/admin/users/\:id/role
+- PATCH /api/v1/admin/users/\:id/status
+
+Allow Superusers to manage participants and organizers.
+
+Prevent unsafe self-demotion and removal of the last Superuser.
+
+Do not allow an ordinary user to change their own role.
+
+### Organizer Requests
+
+- GET /api/v1/admin/organizer-requests
+- POST /api/v1/admin/organizer-requests/\:id/approve
+- POST /api/v1/admin/organizer-requests/\:id/reject
+
+### Event Management
+
+- GET /api/v1/admin/events
+- POST /api/v1/admin/events/\:id/approve
+- POST /api/v1/admin/events/\:id/reject
+- PATCH /api/v1/admin/events/\:id/status
+- PATCH /api/v1/admin/events/\:id/featured
+
+Superusers can administratively manage all existing events.
+
+Only Organizers can create and host new events.
+
+### Venue Management
+
+- GET /api/v1/admin/venues
+- POST /api/v1/admin/venues
+- PATCH /api/v1/admin/venues/\:id
+- DELETE /api/v1/admin/venues/\:id
+- POST /api/v1/admin/venues/\:id/approve
+- POST /api/v1/admin/venues/\:id/reject
+
+### Category Management
+
+- POST /api/v1/admin/categories
+- PATCH /api/v1/admin/categories/\:id
+- DELETE /api/v1/admin/categories/\:id
+
+### Registration Management
+
+- GET /api/v1/admin/registrations
+- GET /api/v1/admin/registrations/\:id
+
+### Settings
+
+- GET /api/v1/admin/settings
+- PATCH /api/v1/admin/settings
+
+### Audit Logs
+
+- GET /api/v1/admin/audit-logs
+
+Every sensitive Superuser action must be recorded.
+
+Audit records must not be editable through ordinary application APIs.
+
+---
+
+# PART 18 — NOTIFICATION SYSTEM
+
+Use database-backed in-app notifications.
+
+Notify users about:
+
+- Successful event registration.
+- Booking cancellation.
+- Organizer request submission.
+- Organizer approval or rejection.
+- Event approval or rejection.
+- Event publication.
+- Event changes.
+- Event cancellation.
+- Event reminders.
+- Venue approval or rejection.
+- Successful check-in when appropriate.
+
+Use Nodemailer for email when SMTP is configured.
+
+If email is not configured, in-app notifications must continue working.
+
+Never claim an email was sent when delivery was not successful.
+
+---
+
+# PART 19 — IMAGE UPLOAD SYSTEM
+
+Support image uploads for:
+
+- Event cover images.
+- Venue images.
+- Profile images if supported by the existing frontend.
+
+Validate:
+
+- MIME type.
+- File size.
+- File extension.
+- Authorized uploader.
+- Secure filenames.
+
+Use Cloudinary for production image storage.
+
+Use local storage for development.
+
+Never expose Cloudinary credentials in the browser.
+
+---
+
+# PART 20 — FRONTEND INTEGRATION
+
+This is essential.
+
+The backend must connect to the existing React application rather than operate independently.
+
+Inspect the existing EventHubContext and replace its mock operations with real API requests.
+
+Integrate existing functions such as:
+
+- registerForEvent()
+- cancelBooking()
+- toggleSaveEvent()
+- updateProfile()
+- createOrganizerEvent()
+- verifyQrPassCode()
+- approveEvent()
+- approveOrganizerRequest()
+- submitOrganizerSignupRequest()
+- updateSettings()
+- addVenue()
+- addCategory()
+
+Use a reusable typed API client.
+
+Add:
+
+- API base URL configuration.
+- Authentication state.
+- Real role-based navigation.
+- Loading states.
+- Error states.
+- Form validation responses.
+- Success notifications.
+- Data refetching after mutations.
+
+Remove localStorage as the source of truth for users, bookings, events, organizer roles and admin data.
+
+Keep localStorage only for non-sensitive UI preferences such as:
+
+- Theme.
+- Sidebar collapsed state.
+- Sidebar visibility preference.
+- Other suitable interface preferences.
+
+Do not store JWT tokens or passwords in localStorage.
+
+### Role-based frontend behavior
+
+PARTICIPANT:
+
+- No Host an Event menu.
+- No Create Event button.
+- No Organizer Dashboard link.
+- No Add Venue option.
+- May see Request Organizer Access.
+
+ORGANIZER:
+
+- Show Host an Event.
+- Show Create Event.
+- Show Organizer Dashboard.
+- Show Add Venue.
+- Hide Admin Panel navigation.
+
+SUPERUSER:
+
+- Show Admin Panel.
+- Show venue administration.
+- Show all event management tools.
+- Host an Event action.
+
+
+
+The server must independently enforce every permission.
+
+---
+
+# PART 21 — API RESPONSE FORMAT
+
+Use consistent JSON responses.
+
+Success:
+
+{
+"success": true,
+"message": "Operation completed successfully",
+"data": {}
+}
+
+Error:
+
+{
+"success": false,
+"message": "You do not have permission to perform this action",
+"code": "FORBIDDEN",
+"errors": []
+}
+
+Use correct HTTP status codes.
+
+Never return passwords, password hashes, refresh tokens, QR token hashes, or environment secrets.
+
+---
+
+# PART 22 — SECURITY AND DATABASE CONSISTENCY
+
+Implement:
+
+- Secure password hashing.
+- Access and refresh token protection.
+- Role-based access control.
+- Resource ownership verification.
+- Request validation.
+- Secure cookies.
+- CORS restrictions.
+- Rate limiting.
+- Helmet.
+- CSRF protection where required.
+- Upload validation.
+- Secure error handling.
+- Audit logging.
+- Transactional booking operations.
+- Transactional check-in operations.
+- Concurrent booking protection.
+
+Important tests:
+
+1. Participant cannot create an event.
+2. Participant cannot add a venue.
+3. Organizer can create an event.
+4. Organizer can add a pending venue.
+5. Organizer cannot approve a venue.
+6. Superuser can add an active venue.
+7. Superuser can approve organizer-submitted venues.
+8. Organizer cannot access Admin Panel APIs.
+9. Participant cannot access Admin Panel APIs.
+10. Only Superuser can access Admin Panel APIs.
+11. Participant cannot change their role.
+12. Organizer cannot approve their own event.
+13. Organizer cannot modify another organizer's event.
+14. Direct API calls cannot bypass the permissions.
+15. Sidebar state does not affect security or authorization.
+
+---
+
+# PART 23 — ENVIRONMENT CONFIGURATION
+
+Create `.env.example` in the backend.
+
+Include:
+
+```env
+NODE_ENV=development
+PORT=4000
+
+DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/eventhub
+
+JWT_ACCESS_SECRET=replace_with_secure_secret
+JWT_REFRESH_SECRET=replace_with_another_secure_secret
+
+CLIENT_ORIGIN=http://localhost:3000
+
+COOKIE_SECURE=false
+COOKIE_SAME_SITE=lax
+
+SMTP_HOST=
+SMTP_PORT=
+SMTP_USER=
+SMTP_PASS=
+SMTP_FROM=
+
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+APP_TIMEZONE=Asia/Dhaka
+```
+
+Add any additional required variables.
+
+Never commit real secrets.
+
+Use a `VITE_API_BASE_URL` variable for the frontend API address. Never expose backend secrets through frontend environment variables.
+
+---
+
+# PART 24 — DATABASE SEEDING
+
+Migrate appropriate sample data from the existing frontend seed file into a Prisma seed script.
+
+Create realistic example:
+
+- Users.
+- Categories.
+- Venues.
+- Events.
+
+Create a secure CLI procedure to provision the initial Superuser.
+
+Do not hardcode the production Superuser password.
+
+Document how to create a Superuser securely.
+
+Development seed scripts must never overwrite production information.
+
+---
+
+# PART 25 — TESTING
+
+Write automated tests for:
+
+### Authentication
+
+- Registration.
+- Duplicate email.
+- Login.
+- Logout.
+- Refresh tokens.
+- Suspended users.
+
+### Role Permissions
+
+- Participant.
+- Organizer.
+- Superuser.
+- Unauthorized role access.
+
+### Event Hosting
+
+- Participant event-creation rejection.
+- Organizer event creation.
+- Event ownership.
+- Event moderation.
+- Approval and rejection.
+
+### Venue Management
+
+- Participant venue-creation rejection.
+- Organizer venue submission.
+- Pending venue approval.
+- Superuser venue creation.
+- Venue activation and rejection.
+- Venue ownership.
+
+### Sidebar
+
+- Close.
+- Reopen.
+- Collapse.
+- Expand.
+- Mobile drawer.
+- State persistence.
+
+### Registration
+
+- Successful registration.
+- Duplicate registration.
+- Full event.
+- Cancellation.
+- Re-registration.
+- Concurrent booking requests.
+
+### QR
+
+- Valid pass.
+- Invalid pass.
+- Cancelled pass.
+- Duplicate check-in.
+- Unauthorized scanner.
+
+### Admin
+
+- Superuser-only access.
+- User management.
+- Organizer approval.
+- Event moderation.
+- Venue management.
+- Analytics.
+- Audit logs.
+
+Run all relevant tests and fix failures.
+
+---
+
+# PART 26 — DEPLOYMENT AND DOCUMENTATION
+
+Prepare:
+
+Frontend:
+
+- Vercel.
+
+Backend:
+
+- Render or Railway.
+
+Database:
+
+- Managed PostgreSQL.
+
+Image hosting:
+
+- Cloudinary.
+
+Create a complete README explaining:
+
+- Project architecture.
+- Frontend installation.
+- Backend installation.
+- Database setup.
+- Prisma migrations.
+- Database seeding.
+- Superuser creation.
+- Environment setup.
+- Running the application.
+- API documentation.
+- Testing.
+- Deployment.
+
+Provide Swagger/OpenAPI documentation.
+
+Ensure production CORS, HTTPS, secure cookies, and database migrations are configured correctly.
+
+---
+
+# PART 27 — IMPLEMENTATION ORDER
+
+Do not attempt to generate everything in one uncontrolled operation.
+
+Work in the following phases and preserve the existing working code.
+
+PHASE 1 — Inspect the repository and document the existing frontend API requirements.
+
+PHASE 2 — Create Express, TypeScript, PostgreSQL, Prisma, and database models.
+
+PHASE 3 — Implement authentication and the three roles: PARTICIPANT, ORGANIZER, SUPERUSER.
+
+PHASE 4 — Implement Organizer applications and Superuser-only Admin Panel protection.
+
+PHASE 5 — Implement event hosting, approval and event management.
+
+PHASE 6 — Implement venue submission, Superuser approval and venue management.
+
+PHASE 7 — Implement registrations, cancellation, QR passes and check-in.
+
+PHASE 8 — Implement participant, organizer and Superuser dashboard APIs.
+
+PHASE 9 — Integrate all APIs into the existing React application.
+
+PHASE 10 — Complete notifications, image storage, analytics and audit logs.
+
+PHASE 11 — Test every role, business workflow, security rule and frontend interaction.
+
+PHASE 12 — Prepare documentation and deployment configuration.
+
+---
+
+# FINAL ACCEPTANCE REQUIREMENTS
+
+The project is complete only when all the following are true:
+
+1. Existing homepage design is preserved.
+2. All existing major frontend pages still work.
+3. PostgreSQL stores real application data.
+4. Authentication is real and secure.
+5. Public signups always create PARTICIPANT accounts.
+6. Participants cannot host or create events.
+7. Only approved ORGANIZER accounts can host and create events.
+8. Only ORGANIZER accounts can use event creation APIs.
+9. Both ORGANIZER and SUPERUSER can add venues.
+10. Organizer-submitted venues require Superuser approval.
+11. Superuser-created venues can become active directly.
+12. Participants cannot add or manage venues.
+13. The Admin Panel is SUPERUSER-only.
+14. Direct URL navigation cannot bypass admin restrictions.
+15. Direct API requests cannot bypass role permissions.
+16. Organizers cannot approve their own events.
+17. Organizers cannot modify other organizers' events.
+18. All dashboards display real database data.
+19. Registration capacity is enforced.
+20. QR passes are securely generated and verified.
+21. Duplicate check-ins are prevented.
+22. Notifications are database-backed.
+23. Admin actions are recorded in audit logs.
+24. Dashboard sidebars can close, reopen, collapse and expand.
+25. Sidebar preferences persist locally.
+26. Frontend and backend run together successfully.
+27. Critical automated tests pass.
+28. Documentation is complete.
+
+## FINAL INSTRUCTION
+
+Build a complete backend for my existing EventHub React frontend.
+
+Preserve the existing UI.
+
+Strictly implement the role permissions and workflows defined in this prompt.
+
+Do not stop at generating a database schema or sample endpoints.
+
+Connect the real database and backend to the existing frontend.
+
+Test the entire application using separate Participant, Organizer and Superuser accounts.
+
+Report completed functionality, remaining configuration, test results, and exact commands needed to run EventHub.
+
+The final product must be a secure, complete, working university event management platform.

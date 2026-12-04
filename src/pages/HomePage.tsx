@@ -3,48 +3,75 @@ import { PublicFooter } from '../components/PublicFooter';
 import { PublicHeader } from '../components/PublicHeader';
 import { SafeImage } from '../components/SafeImage';
 import { useEventHub } from '../context/EventHubContext';
-import { CATEGORIES_LIST, STITCH_IMAGES } from '../data/seed';
+import { STITCH_IMAGES } from '../data/seed';
 
 export function HomePage() {
   const {
     events,
+    featuredEvent: contextFeatured,
     venues,
+    categories,
+    publicStats,
     bookings,
+    user,
+    role,
     navigate,
     registerForEvent,
     openQrModalForEvent,
-    switchRole,
   } = useEventHub();
 
   const [homeFilter, setHomeFilter] = useState<'all' | 'AI & ML' | 'Hackathon' | 'Entrepreneurship'>('all');
 
   const publishedEvents = events.filter((e) => e.status === 'Published');
-  const featuredEvent = publishedEvents.find((e) => e.id === 'evt-summit') ?? publishedEvents[0];
+  const featuredEvent = contextFeatured ?? publishedEvents[0] ?? null;
 
   const cardPool = publishedEvents.filter((e) => e.id !== featuredEvent?.id);
   const filteredHomeCards =
     homeFilter === 'all'
       ? cardPool.slice(0, 3)
-      : cardPool.filter((e) => e.filterCategory === homeFilter || e.category.includes(homeFilter));
+      : cardPool.filter(
+          (e) =>
+            e.filterCategory.toLowerCase().includes(homeFilter.toLowerCase()) ||
+            e.category.toLowerCase().includes(homeFilter.toLowerCase()),
+        );
 
-  const totalRegistrations = 3842 + Math.max(0, bookings.filter((b) => b.status === 'Active').length - 3);
   const featuredPct = featuredEvent
     ? Math.min(100, Math.round((featuredEvent.booked / featuredEvent.capacity) * 100))
-    : 91;
+    : 0;
   const featuredRemaining = featuredEvent
     ? Math.max(0, featuredEvent.capacity - featuredEvent.booked)
-    : 38;
+    : 0;
 
   const isEventBooked = (eventId: string) =>
     bookings.some((b) => b.eventId === eventId && b.status === 'Active');
 
   const handleEventPrimaryAction = (eventId: string) => {
+    if (!user) {
+      navigate('auth');
+      return;
+    }
     if (isEventBooked(eventId)) {
       openQrModalForEvent(eventId);
     } else {
-      registerForEvent(eventId);
+      void registerForEvent(eventId);
     }
   };
+
+  const handleHostCta = () => {
+    if (role === 'ORGANIZER') navigate('organizer');
+    else if (role === 'PARTICIPANT') navigate('participant');
+    else if (role === 'SUPERUSER') navigate('admin');
+    else navigate('signup');
+  };
+
+  const hostCtaLabel =
+    role === 'ORGANIZER'
+      ? 'Host an Event'
+      : role === 'PARTICIPANT'
+        ? 'Apply to Host'
+        : role === 'SUPERUSER'
+          ? 'Open Admin Panel'
+          : 'Host an Event';
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
@@ -53,7 +80,6 @@ export function HomePage() {
       <main className="flex-1">
         {/* Hero Section */}
         <section className="relative border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface overflow-hidden">
-          {/* Wavy Flower Background Layer */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
             <svg
               className="hero-wave-layer w-full h-full opacity-25 dark:opacity-20"
@@ -97,12 +123,6 @@ export function HomePage() {
                 <path d="M-64 -22 C -38 -36, -12 -24, 0 0 C -18 18, -48 10, -64 -22 Z" fill="#35C7B0" fillOpacity="0.3" />
                 <circle cx="0" cy="0" r="9" fill="#F5B95F" fillOpacity="0.6" />
               </g>
-              <g transform="translate(640, 620) scale(0.55)">
-                <path d="M0 -68 C 24 -44, 24 -12, 0 0 C -24 -12, -24 -44, 0 -68 Z" fill="#7167F5" fillOpacity="0.25" />
-                <path d="M64 -22 C 48 10, 18 18, 0 0 C 12 -24, 38 -36, 64 -22 Z" fill="#35C7B0" fillOpacity="0.25" />
-                <path d="M-64 -22 C -38 -36, -12 -24, 0 0 C -18 18, -48 10, -64 -22 Z" fill="#35C7B0" fillOpacity="0.25" />
-                <circle cx="0" cy="0" r="8" fill="#F5B95F" fillOpacity="0.5" />
-              </g>
             </svg>
           </div>
 
@@ -126,7 +146,7 @@ export function HomePage() {
 
                 <p className="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary max-w-prose text-pretty">
                   From workshops and hackathons to academic summits and career fairs, discover what’s
-                  on, register in one tap, and walk in with a QR pass.
+                  on, register in one tap, and walk in with a verified QR pass.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -141,16 +161,15 @@ export function HomePage() {
                     </span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      switchRole('organizer', true);
-                      navigate('organizer');
-                    }}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated cursor-pointer"
-                  >
-                    <span>Host an Event</span>
-                  </button>
+                  {role !== 'SUPERUSER' && (
+                    <button
+                      type="button"
+                      onClick={handleHostCta}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated cursor-pointer"
+                    >
+                      <span>{hostCtaLabel}</span>
+                    </button>
+                  )}
                 </div>
 
                 {/* Summary Statistics */}
@@ -166,7 +185,7 @@ export function HomePage() {
                     </div>
                     <div className="flex flex-col">
                       <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
-                        {42 + publishedEvents.length}
+                        {publicStats.publishedEvents || publishedEvents.length}
                       </span>
                       <span className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
                         Events
@@ -184,7 +203,7 @@ export function HomePage() {
                     </div>
                     <div className="flex flex-col">
                       <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
-                        {totalRegistrations.toLocaleString()}
+                        {publicStats.totalRegistrations.toLocaleString()}
                       </span>
                       <span className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
                         Registrations
@@ -202,7 +221,7 @@ export function HomePage() {
                     </div>
                     <div className="flex flex-col">
                       <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
-                        {10 + venues.length}
+                        {publicStats.totalVenues || venues.length}
                       </span>
                       <span className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
                         Venues
@@ -242,10 +261,7 @@ export function HomePage() {
                     {featuredEvent && (
                       <div className="rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card">
                         <div className="aspect-video overflow-hidden">
-                          <SafeImage
-                            src={featuredEvent.image}
-                            alt="University technology conference keynote speaker presenting to students in a modern auditorium"
-                          />
+                          <SafeImage src={featuredEvent.image} alt={featuredEvent.title} />
                         </div>
                         <div className="p-4 flex flex-col gap-2">
                           <div className="flex items-center justify-between gap-2">
@@ -253,11 +269,11 @@ export function HomePage() {
                               Featured
                             </span>
                             <span className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">
-                              {featuredEvent.dateBadge} · 09:30 AM
+                              {featuredEvent.dateBadge}
                             </span>
                           </div>
                           <h2 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
-                            Annual Campus Tech Summit
+                            {featuredEvent.title}
                           </h2>
                           <div className="flex items-center justify-between gap-2 pt-1">
                             <span className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">
@@ -278,7 +294,7 @@ export function HomePage() {
                     <div className="grid grid-cols-12 gap-3 items-center">
                       <button
                         type="button"
-                        onClick={() => navigate('participant')}
+                        onClick={() => navigate(user ? 'participant' : 'auth')}
                         className="col-span-7 rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card p-3 flex items-center gap-2.5 text-left hover:border-brand-violet transition-colors cursor-pointer"
                       >
                         <div className="w-8 h-8 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
@@ -317,30 +333,29 @@ export function HomePage() {
                     Featured Event
                   </h2>
                   <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-                    Flagship university conference curated for engineering, product, and research
-                    teams.
+                    Flagship university conference curated for engineering, product, and research teams.
                   </p>
                 </div>
                 <span className="font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums">
-                  Registration closes Dec 12
+                  Registration closes {featuredEvent.deadline}
                 </span>
               </div>
 
               <article className="rounded-lg overflow-hidden bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline grid grid-cols-1 lg:grid-cols-12">
                 <div className="lg:col-span-7 aspect-video lg:aspect-auto overflow-hidden">
                   <SafeImage
-                    src={STITCH_IMAGES.eventEntrepreneurship}
-                    alt="Male student founder presenting at a university conference stage"
+                    src={featuredEvent.image}
+                    alt={featuredEvent.title}
                   />
                 </div>
                 <div className="lg:col-span-5 p-6 lg:p-8 flex flex-col justify-between gap-6">
                   <div className="flex flex-col gap-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="px-2.5 py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md">
-                        Technology Conference
+                        {featuredEvent.category}
                       </span>
                       <span className="px-2.5 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">
-                        Free Entry
+                        {featuredEvent.free ? 'Free Entry' : 'Ticketed'}
                       </span>
                     </div>
 
@@ -372,9 +387,7 @@ export function HomePage() {
                         <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                           location_on
                         </span>
-                        <span className="font-body text-body-md">
-                          {featuredEvent.venue} · Engineering Block A
-                        </span>
+                        <span className="font-body text-body-md">{featuredEvent.venue}</span>
                       </div>
                     </div>
 
@@ -397,17 +410,26 @@ export function HomePage() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-light-outline dark:border-dark-outline">
-                    <button
-                      type="button"
-                      onClick={() => handleEventPrimaryAction(featuredEvent.id)}
-                      className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change cursor-pointer ${
-                        isEventBooked(featuredEvent.id)
-                          ? 'bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary'
-                          : 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
-                      }`}
-                    >
-                      <span>{isEventBooked(featuredEvent.id) ? 'View Pass' : 'Register Now'}</span>
-                    </button>
+                    {role !== 'SUPERUSER' && (
+                      <button
+                        type="button"
+                        disabled={!isEventBooked(featuredEvent.id) && featuredRemaining <= 0}
+                        onClick={() => handleEventPrimaryAction(featuredEvent.id)}
+                        className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                          isEventBooked(featuredEvent.id)
+                            ? 'bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary'
+                            : 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                        }`}
+                      >
+                        <span>
+                          {isEventBooked(featuredEvent.id)
+                            ? 'View Pass'
+                            : featuredRemaining <= 0
+                              ? 'Full Capacity'
+                              : 'Register Now'}
+                        </span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => navigate('event-details', { eventId: featuredEvent.id })}
@@ -434,7 +456,7 @@ export function HomePage() {
                   Upcoming Events
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-                  Reserve your seat in one click and generate an instant demonstration QR pass.
+                  Reserve your seat in one click and receive an instant verified QR pass.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -488,7 +510,7 @@ export function HomePage() {
                             {ev.category}
                           </span>
                           <span className="px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
-                            {booked ? 'Registered' : 'Open'}
+                            {booked ? 'Registered' : left <= 0 ? 'Full' : 'Open'}
                           </span>
                         </div>
                         <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
@@ -530,17 +552,24 @@ export function HomePage() {
                       </div>
                     </div>
                     <footer className="px-5 py-4 border-t border-light-outline dark:border-dark-outline flex items-center justify-between gap-2 bg-light-surface-secondary dark:bg-dark-surface-secondary">
-                      <button
-                        type="button"
-                        onClick={() => handleEventPrimaryAction(ev.id)}
-                        className={`px-4 py-2 rounded font-label text-label-md hover:opacity-90 transition-opacity duration-state-change cursor-pointer ${
-                          booked
-                            ? 'bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary'
-                            : 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
-                        }`}
-                      >
-                        {booked ? 'View Pass' : 'Register'}
-                      </button>
+                      {role !== 'SUPERUSER' ? (
+                        <button
+                          type="button"
+                          disabled={!booked && left <= 0}
+                          onClick={() => handleEventPrimaryAction(ev.id)}
+                          className={`px-4 py-2 rounded font-label text-label-md hover:opacity-90 transition-opacity duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                            booked
+                              ? 'bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary'
+                              : 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                          }`}
+                        >
+                          {booked ? 'View Pass' : left <= 0 ? 'Full' : 'Register'}
+                        </button>
+                      ) : (
+                        <span className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                          Superuser View
+                        </span>
+                      )}
                       <button
                         type="button"
                         onClick={() => navigate('event-details', { eventId: ev.id })}
@@ -564,16 +593,16 @@ export function HomePage() {
                 Browse by Category
               </h2>
               <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-                Explore campus programming across academic, technical, and cultural tracks.
+                Explore campus programming across academic, technical, and career tracks.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {CATEGORIES_LIST.map((cat) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {categories.map((cat) => (
                 <button
-                  key={cat.name}
+                  key={cat.id}
                   type="button"
-                  onClick={() => navigate('events', { category: cat.filterKey, venue: 'all' })}
+                  onClick={() => navigate('events', { category: cat.id, venue: 'all' })}
                   className="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-5 flex items-center justify-between gap-3 hover:border-brand-violet transition-colors duration-state-change text-left cursor-pointer"
                 >
                   <div className="flex flex-col gap-1">
@@ -581,14 +610,14 @@ export function HomePage() {
                       {cat.name}
                     </span>
                     <span className="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary tabular-nums">
-                      {cat.count} events
+                      {cat.eventCount ?? 0} published events
                     </span>
                   </div>
                   <span
                     className="material-symbols-outlined text-light-secondary dark:text-dark-secondary"
                     aria-hidden="true"
                   >
-                    {cat.icon}
+                    {cat.icon || 'category'}
                   </span>
                 </button>
               ))}
@@ -663,13 +692,10 @@ export function HomePage() {
               </div>
               <button
                 type="button"
-                onClick={() => {
-                  switchRole('organizer', true);
-                  navigate('organizer');
-                }}
+                onClick={handleHostCta}
                 className="font-label text-label-md text-light-secondary dark:text-dark-secondary hover:opacity-80 transition-opacity duration-state-change cursor-pointer self-start sm:self-auto"
               >
-                For Organizers &amp; Admins →
+                For Organizers &amp; Campus Leads →
               </button>
             </div>
 
@@ -715,11 +741,11 @@ export function HomePage() {
                   </span>
                   <div className="flex flex-col gap-1">
                     <h3 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
-                      Reserve a seat &amp; receive a demo pass
+                      Reserve a seat &amp; receive a QR pass
                     </h3>
                     <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-balance">
-                      Bookings appear immediately in My Bookings with a printable demonstration QR
-                      pass.
+                      Bookings appear immediately in My Bookings with a cryptographically signed QR
+                      pass and calendar export.
                     </p>
                   </div>
                 </div>
@@ -744,8 +770,8 @@ export function HomePage() {
                       Manage attendance &amp; approvals
                     </h3>
                     <p className="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-                      Organizers and admins track registrations, export CSV rosters, and review
-                      venue requests.
+                      Organizers track registrations, verify QR passes at the door, and export CSV
+                      rosters under Superuser governance.
                     </p>
                   </div>
                 </div>
@@ -754,7 +780,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* For Campus Organizers & Admins */}
+        {/* For Campus Organizers */}
         <section
           id="organizer-promo"
           className="py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface"
@@ -763,14 +789,14 @@ export function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-6 flex flex-col gap-5">
                 <span className="self-start px-3 py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md">
-                  For Campus Organizers &amp; Admins
+                  For Campus Organizers &amp; Governance
                 </span>
                 <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
                   Launch structured university events with built-in governance
                 </h2>
                 <p className="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary max-w-prose text-pretty">
-                  Submit event proposals through a 6-step builder, monitor seat utilization charts,
-                  export participant rosters, and simulate QR check-ins at the door.
+                  Submit event proposals through a 6-step builder, monitor seat utilization metrics,
+                  export participant rosters, and verify attendee QR passes at the door.
                 </p>
 
                 <div
@@ -779,7 +805,7 @@ export function HomePage() {
                 >
                   <div className="p-3.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline">
                     <div className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
-                      94%
+                      {publicStats.seatUtilization}%
                     </div>
                     <div className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
                       Seat utilization
@@ -787,23 +813,23 @@ export function HomePage() {
                   </div>
                   <div className="p-3.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline">
                     <div className="font-headline text-headline-md text-light-secondary dark:text-dark-secondary tabular-nums">
-                      32
+                      {publicStats.totalOrganizers}
                     </div>
                     <div className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-                      Student clubs
+                      Active organizers
                     </div>
                   </div>
                   <div className="p-3.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline">
                     <div className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
-                      {42 + publishedEvents.length}
+                      {publicStats.publishedEvents}
                     </div>
                     <div className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
-                      Active events
+                      Published events
                     </div>
                   </div>
                   <div className="p-3.5 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline">
                     <div className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
-                      {10 + venues.length}
+                      {publicStats.totalVenues}
                     </div>
                     <div className="font-label text-label-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
                       Campus venues
@@ -814,13 +840,10 @@ export function HomePage() {
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
                     type="button"
-                    onClick={() => {
-                      switchRole('organizer', true);
-                      navigate('organizer');
-                    }}
+                    onClick={handleHostCta}
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change cursor-pointer"
                   >
-                    <span>Create Demo Event</span>
+                    <span>{hostCtaLabel}</span>
                   </button>
                   <button
                     type="button"
@@ -871,7 +894,7 @@ export function HomePage() {
                         qr_code_scanner
                       </span>
                       <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
-                        Demo QR Check-In
+                        Verified QR Check-In
                       </span>
                     </div>
                   </div>
@@ -888,8 +911,8 @@ export function HomePage() {
               Ready to explore campus events?
             </h2>
             <p className="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary max-w-prose">
-              Switch between Guest, Participant, Organizer, and Admin demo roles in the top bar to
-              preview every workflow.
+              Create your university account to reserve seats, manage digital QR passes, or apply to
+              host campus events.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <button
@@ -899,16 +922,15 @@ export function HomePage() {
               >
                 Browse Events
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  switchRole('organizer', true);
-                  navigate('organizer');
-                }}
-                className="px-5 py-3 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated transition-colors duration-state-change cursor-pointer"
-              >
-                Host an Event
-              </button>
+              {role !== 'SUPERUSER' && (
+                <button
+                  type="button"
+                  onClick={handleHostCta}
+                  className="px-5 py-3 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated transition-colors duration-state-change cursor-pointer"
+                >
+                  {hostCtaLabel}
+                </button>
+              )}
             </div>
           </div>
         </section>
