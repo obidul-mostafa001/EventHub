@@ -737,5 +737,16 @@ describe('EventHub End-to-End Integration, RBAC & Concurrency Suite', () => {
       expect(mockStorage.getItem('eventhub-sidebar-collapsed')).toBe('true');
       expect(mockStorage.getItem('eventhub-sidebar-visible')).toBe('false');
     });
+
+    it('exposes minimal /api/health with SELECT 1 readiness and no envDiagnostic', async () => {
+      const res = await request(app).get('/api/health');
+      expect(res.status).toBe(200);
+      expect(res.body.success).toBe(true);
+      expect(res.body.data).toEqual({
+        status: 'ok',
+        databaseConnected: true,
+      });
+      expect(res.body.data.envDiagnostic).toBeUndefined();
+    });
   });
 });

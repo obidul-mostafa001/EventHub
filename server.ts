@@ -23,6 +23,13 @@ async function startServer() {
       app.get('*', (_req, res) => {
         res.sendFile(path.join(distDir, 'index.html'));
       });
+    } else {
+      app.get('/', (_req, res) => {
+        res.status(200).json({
+          success: true,
+          message: 'EventHub API running',
+        });
+      });
     }
   }
 
