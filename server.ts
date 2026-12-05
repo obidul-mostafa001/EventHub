@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
-import { createApp, getServerEnvDiagnostic } from './src/server/app.ts';
+import { createApp } from './src/server/app.ts';
 import { config } from './src/server/config.ts';
 
 async function startServer() {
@@ -28,7 +28,6 @@ async function startServer() {
 
   app.listen(config.port, '0.0.0.0', () => {
     console.log(`EventHub full-stack server listening on http://0.0.0.0:${config.port}`);
-    console.log('Server DB Env Diagnostic (non-secret):', JSON.stringify(getServerEnvDiagnostic()));
   });
 }
 
