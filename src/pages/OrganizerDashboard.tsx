@@ -39,6 +39,7 @@ export function OrganizerDashboard() {
     toggleTheme,
     navigate,
     user,
+    role,
     logout,
     categories,
     venues,
@@ -331,16 +332,35 @@ export function OrganizerDashboard() {
     },
   ];
 
+  if (role === 'SUPERUSER') {
+    const bookingsIndex = navItems.findIndex((item) => item.id === 'my-bookings');
+    if (bookingsIndex >= 0) navItems.splice(bookingsIndex, 1);
+
+    navItems.push({
+      id: 'admin-panel',
+      label: 'Admin Panel',
+      icon: 'admin_panel_settings',
+      active: false,
+      onClick: () => navigate('admin'),
+    });
+  }
+
   return (
     <div className="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased flex">
       <DashboardSidebar
         brandTitle="EventHub"
         brandIcon="event_available"
         onBrandClick={() => navigate('home')}
-        navAriaLabel="Organizer navigation"
+        navAriaLabel={
+          role === 'SUPERUSER' ? 'Superuser event hosting navigation' : 'Organizer navigation'
+        }
         items={navItems}
         userName={user?.fullName || 'Organizer'}
-        userSubtitle={`${user?.clubName || user?.department || 'Society'} · Organizer`}
+        userSubtitle={
+          role === 'SUPERUSER'
+            ? 'System Superuser · Event Host'
+            : `${user?.clubName || user?.department || 'Society'} · Organizer`
+        }
         onLogout={() => void logout()}
         isCollapsed={sidebar.isCollapsed}
         isDesktopOpen={sidebar.isDesktopOpen}

@@ -149,6 +149,13 @@ export function AdminDashboard() {
       onClick: () => setSubRoute('overview'),
     },
     {
+      id: 'host-dashboard',
+      label: 'Host an Event',
+      icon: 'add_circle',
+      active: false,
+      onClick: () => navigate('organizer'),
+    },
+    {
       id: 'pending-approvals',
       label: 'Pending Approvals',
       icon: 'pending_actions',

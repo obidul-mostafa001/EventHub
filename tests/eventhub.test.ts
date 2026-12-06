@@ -482,6 +482,95 @@ describe('EventHub End-to-End Integration, RBAC & Concurrency Suite', () => {
       expect(approveRes.body.data.event.rawStatus).toBe('PUBLISHED');
     });
 
+    it('allows SUPERUSER to host events while preserving ownership and blocking PARTICIPANT', async () => {
+      // Superuser can open the Organizer/Event Host API.
+      const dashboardRes = await request(app)
+        .get('/api/v1/organizer/dashboard')
+        .set('Authorization', `Bearer ${superuserToken}`);
+      expect(dashboardRes.status).toBe(200);
+
+      // A Superuser can create an immediately active venue through the host API.
+      const suVenueRes = await request(app)
+        .post('/api/v1/organizer/venues')
+        .set('Authorization', `Bearer ${superuserToken}`)
+        .send({
+          name: `Superuser Host Venue ${runId}`,
+          location: 'Central Campus',
+          zone: 'Innovation Building',
+          capacity: 240,
+          description: 'Venue created directly by the platform Superuser.',
+          features: ['Projector', 'Campus Wi-Fi'],
+          image: '/assets/aistudio/campus-innovation-atrium.jpg',
+        });
+
+      expect(suVenueRes.status).toBe(201);
+      expect(suVenueRes.body.data.venue.status).toBe('ACTIVE');
+
+      const suHostedVenueId = suVenueRes.body.data.venue.id;
+      createdVenueIds.push(suHostedVenueId);
+
+      // Superuser can create and publish an event through the host API.
+      const startAt = new Date(Date.now() + 120 * 60 * 60 * 1000);
+      const endAt = new Date(startAt.getTime() + 2 * 60 * 60 * 1000);
+      const deadline = new Date(startAt.getTime() - 12 * 60 * 60 * 1000);
+
+      const createRes = await request(app)
+        .post('/api/v1/organizer/events')
+        .set('Authorization', `Bearer ${superuserToken}`)
+        .send({
+          title: `Superuser Hosted Event ${runId}`,
+          shortDescription: 'A test event created by the platform Superuser.',
+          fullDescription: 'Verifies that Superusers can use the Event Host workspace.',
+          categoryId: testCategoryId,
+          venueId: suHostedVenueId,
+          coverImage: '/assets/aistudio/hero-tech-summit.jpg',
+          startAt: startAt.toISOString(),
+          endAt: endAt.toISOString(),
+          registrationDeadline: deadline.toISOString(),
+          capacity: 60,
+          isFree: true,
+        });
+
+      expect(createRes.status).toBe(201);
+      expect(createRes.body.data.event.rawStatus).toBe('PUBLISHED');
+
+      const suEventId = createRes.body.data.event.id;
+      createdEventIds.push(suEventId);
+
+      const [storedEvent] = await db
+        .select()
+        .from(events)
+        .where(eq(events.id, suEventId))
+        .limit(1);
+
+      expect(storedEvent).toBeDefined();
+      expect(storedEvent.organizerId).toBe(superuserId);
+
+      // Superuser can edit their own hosted event.
+      const ownEdit = await request(app)
+        .patch(`/api/v1/organizer/events/${suEventId}`)
+        .set('Authorization', `Bearer ${superuserToken}`)
+        .send({ title: `Superuser Hosted Event Updated ${runId}` });
+
+      expect(ownEdit.status).toBe(200);
+
+      // An Organizer cannot edit an event owned by the Superuser.
+      const crossEdit = await request(app)
+        .patch(`/api/v1/organizer/events/${suEventId}`)
+        .set('Authorization', `Bearer ${organizer1Token}`)
+        .send({ title: 'Unauthorized Organizer Edit' });
+
+      expect(crossEdit.status).toBe(403);
+
+      // A Participant cannot create events through the host API.
+      const participantCreate = await request(app)
+        .post('/api/v1/organizer/events')
+        .set('Authorization', `Bearer ${participantToken}`)
+        .send({});
+
+      expect(participantCreate.status).toBe(403);
+    });
+
     it('requires Superuser password confirmation for SUPERUSER promotion and forbids self-demotion', async () => {
       const selfDemote = await request(app)
         .patch(`/api/v1/admin/users/${superuserId}/role`)

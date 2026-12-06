@@ -12,7 +12,7 @@ import {
 } from '../../db/schema.ts';
 import {
   authenticateUser,
-  requireOrganizer,
+  requireOrganizerOrSuperuser,
   type AuthenticatedRequest,
 } from '../middleware/auth.ts';
 import { validateBody } from '../middleware/validate.ts';
@@ -26,7 +26,7 @@ import { AppError, sendSuccess } from '../utils/response.ts';
 import { hydrateEvents } from './public.routes.ts';
 
 const router = Router();
-router.use(authenticateUser, requireOrganizer);
+router.use(authenticateUser, requireOrganizerOrSuperuser);
 
 const agendaItemSchema = z.object({
   time: z.string().trim().min(1).max(80),
@@ -223,9 +223,11 @@ router.post('/events', validateBody(createEventSchema), async (req: Authenticate
     const settings = await getPlatformSettings();
     const status = req.body.asDraft
       ? 'DRAFT'
-      : settings.requireAdminApproval
-        ? 'PENDING_APPROVAL'
-        : 'PUBLISHED';
+      : req.user!.role === 'SUPERUSER'
+        ? 'PUBLISHED'
+        : settings.requireAdminApproval
+          ? 'PENDING_APPROVAL'
+          : 'PUBLISHED';
 
     const uniqueSlug = `${slugify(req.body.title) || 'event'}-${Date.now().toString(36)}`;
 
@@ -389,7 +391,10 @@ router.post('/events/:id/submit', async (req: AuthenticatedRequest, res, next) =
     });
 
     const settings = await getPlatformSettings();
-    const nextStatus = settings.requireAdminApproval ? 'PENDING_APPROVAL' : 'PUBLISHED';
+    const nextStatus =
+      req.user!.role === 'SUPERUSER' || !settings.requireAdminApproval
+        ? 'PUBLISHED'
+        : 'PENDING_APPROVAL';
 
     const [updated] = await db
       .update(events)
@@ -678,7 +683,9 @@ router.get('/venues', async (req: AuthenticatedRequest, res, next) => {
 
 router.post('/venues', validateBody(organizerVenueSchema), async (req: AuthenticatedRequest, res, next) => {
   try {
-    // Organizer-created venues MUST start as PENDING_APPROVAL
+    const isSuperuser = req.user!.role === 'SUPERUSER';
+    const venueStatus = isSuperuser ? 'ACTIVE' : 'PENDING_APPROVAL';
+
     const [created] = await db
       .insert(venues)
       .values({
@@ -689,20 +696,24 @@ router.post('/venues', validateBody(organizerVenueSchema), async (req: Authentic
         description: req.body.description,
         features: req.body.features.length > 0 ? req.body.features : [`${req.body.capacity} seats`],
         image: req.body.image,
-        status: 'PENDING_APPROVAL',
+        status: venueStatus,
         createdBy: req.user!.id,
       })
       .returning();
 
-    await notifySuperusers({
-      title: 'New venue proposal submitted',
-      message: `${req.user!.fullName} submitted "${created.name}" (${created.capacity} seats) for Superuser approval.`,
-      type: 'VENUE_MODERATION',
-    });
+    if (!isSuperuser) {
+      await notifySuperusers({
+        title: 'New venue proposal submitted',
+        message: `${req.user!.fullName} submitted "${created.name}" (${created.capacity} seats) for Superuser approval.`,
+        type: 'VENUE_MODERATION',
+      });
+    }
 
     return sendSuccess(
       res,
-      'Venue proposal submitted for Superuser approval.',
+      isSuperuser
+        ? 'Venue created and activated.'
+        : 'Venue proposal submitted for Superuser approval.',
       { venue: created },
       201,
     );

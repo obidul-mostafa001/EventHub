@@ -41,6 +41,15 @@ export function PublicFooter() {
           {role === 'SUPERUSER' && (
             <button
               type="button"
+              onClick={() => navigate('organizer')}
+              className="hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer"
+            >
+              Host an Event
+            </button>
+          )}
+          {role === 'SUPERUSER' && (
+            <button
+              type="button"
               onClick={() => navigate('admin')}
               className="hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer"
             >

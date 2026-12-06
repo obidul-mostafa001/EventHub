@@ -60,7 +60,7 @@ export function HomePage() {
   const handleHostCta = () => {
     if (role === 'ORGANIZER') navigate('organizer');
     else if (role === 'PARTICIPANT') navigate('participant');
-    else if (role === 'SUPERUSER') navigate('admin');
+    else if (role === 'SUPERUSER') navigate('organizer');
     else navigate('signup');
   };
 
@@ -70,7 +70,7 @@ export function HomePage() {
       : role === 'PARTICIPANT'
         ? 'Apply to Host'
         : role === 'SUPERUSER'
-          ? 'Open Admin Panel'
+          ? 'Host an Event'
           : 'Host an Event';
 
   return (

@@ -130,7 +130,7 @@ export const openApiSpec = {
       post: {
         tags: ['Organizer'],
         security: [{ bearerAuth: [] }],
-        summary: 'Create a new event (ORGANIZER only)',
+        summary: 'Create a new event (ORGANIZER or SUPERUSER)',
         responses: { '201': { description: 'Event created' }, '403': { description: 'Organizer role required' }, '409': { description: 'Venue conflict' } },
       },
     },

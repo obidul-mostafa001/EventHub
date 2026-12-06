@@ -78,7 +78,7 @@ function EventHubRouter() {
     else content = <UnauthorizedScreen />;
   } else if (route === 'organizer') {
     if (!user) content = <AuthPage />;
-    else if (role === 'ORGANIZER') content = <OrganizerDashboard />;
+    else if (role === 'ORGANIZER' || role === 'SUPERUSER') content = <OrganizerDashboard />;
     else content = <UnauthorizedScreen />;
   } else if (route === 'admin') {
     if (!user) content = <AuthPage />;

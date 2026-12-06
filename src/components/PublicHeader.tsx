@@ -105,7 +105,7 @@ export function PublicHeader() {
                 My Bookings
               </button>
             )}
-            {role === 'ORGANIZER' && (
+            {(role === 'ORGANIZER' || role === 'SUPERUSER') && (
               <button
                 type="button"
                 onClick={() => go('organizer')}
@@ -285,7 +285,7 @@ export function PublicHeader() {
                 My Bookings
               </button>
             )}
-            {role === 'ORGANIZER' && (
+            {(role === 'ORGANIZER' || role === 'SUPERUSER') && (
               <button
                 type="button"
                 onClick={() => go('organizer')}
