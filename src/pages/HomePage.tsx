@@ -79,7 +79,7 @@ export function HomePage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface overflow-hidden">
+        <section className="relative min-h-[calc(100svh-4rem)] flex items-center border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface overflow-hidden">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
             <svg
               className="hero-wave-layer w-full h-full opacity-25 dark:opacity-20"
@@ -126,37 +126,40 @@ export function HomePage() {
             </svg>
           </div>
 
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 xl:py-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
               {/* Left Column */}
-              <div className="lg:col-span-6 flex flex-col gap-6">
-                <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline">
+              <div className="lg:col-span-6 flex flex-col gap-6 sm:gap-7 min-w-0">
+                <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline shadow-xs">
                   <span className="w-2 h-2 rounded-full bg-brand-teal" />
                   <span className="font-label text-label-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
                     Campus Event Management
                   </span>
                 </div>
 
-                <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                <h1 className="font-display text-display-lg-mobile sm:text-[42px] sm:leading-[48px] md:text-display-lg xl:text-[58px] xl:leading-[64px] text-light-on-surface dark:text-dark-on-surface text-balance">
                   Campus events
                   <span className="block text-light-primary dark:text-dark-secondary">
                     made effortless
                   </span>
                 </h1>
 
-                <p className="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary max-w-prose text-pretty">
+                <p className="font-body text-body-lg lg:text-[17px] lg:leading-[27px] text-light-on-surface-secondary dark:text-dark-on-surface-secondary max-w-xl text-pretty">
                   From workshops and hackathons to academic summits and career fairs, discover what’s
                   on, register in one tap, and walk in with a verified QR pass.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-1">
                   <button
                     type="button"
                     onClick={() => navigate('events')}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 cursor-pointer"
+                    className="group hero-cta-btn hero-cta-primary inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full text-light-on-primary dark:text-dark-on-primary font-label text-label-lg tracking-[0.01em] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface dark:focus-visible:ring-offset-dark-surface"
                   >
                     <span>Browse Events</span>
-                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-title-md transition-transform duration-200 ease-out group-hover:translate-x-1"
+                      aria-hidden="true"
+                    >
                       arrow_forward
                     </span>
                   </button>
@@ -165,7 +168,7 @@ export function HomePage() {
                     <button
                       type="button"
                       onClick={handleHostCta}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated cursor-pointer"
+                      className="hero-cta-btn hero-cta-secondary inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-lg tracking-[0.01em] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface dark:focus-visible:ring-offset-dark-surface"
                     >
                       <span>{hostCtaLabel}</span>
                     </button>
@@ -173,9 +176,9 @@ export function HomePage() {
                 </div>
 
                 {/* Summary Statistics */}
-                <div className="grid grid-cols-3 gap-4 pt-6 border-t border-light-outline dark:border-dark-outline">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex items-center justify-center shrink-0">
+                <div className="grid grid-cols-3 gap-3 sm:gap-5 pt-7 border-t border-light-outline dark:border-dark-outline">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex items-center justify-center shrink-0">
                       <span
                         className="material-symbols-outlined text-light-primary dark:text-dark-on-primary-container text-title-md"
                         aria-hidden="true"
@@ -183,7 +186,7 @@ export function HomePage() {
                         event
                       </span>
                     </div>
-                    <div className="flex flex-col">
+                    <div className="flex flex-col min-w-0">
                       <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
                         {publicStats.publishedEvents || publishedEvents.length}
                       </span>
@@ -192,8 +195,8 @@ export function HomePage() {
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex items-center justify-center shrink-0">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex items-center justify-center shrink-0">
                       <span
                         className="material-symbols-outlined text-light-secondary dark:text-dark-secondary text-title-md"
                         aria-hidden="true"
@@ -201,7 +204,7 @@ export function HomePage() {
                         group
                       </span>
                     </div>
-                    <div className="flex flex-col">
+                    <div className="flex flex-col min-w-0">
                       <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
                         {publicStats.totalRegistrations.toLocaleString()}
                       </span>
@@ -210,8 +213,8 @@ export function HomePage() {
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex items-center justify-center shrink-0">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex items-center justify-center shrink-0">
                       <span
                         className="material-symbols-outlined text-light-primary dark:text-dark-on-primary-container text-title-md"
                         aria-hidden="true"
@@ -219,7 +222,7 @@ export function HomePage() {
                         apartment
                       </span>
                     </div>
-                    <div className="flex flex-col">
+                    <div className="flex flex-col min-w-0">
                       <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
                         {publicStats.totalVenues || venues.length}
                       </span>
@@ -232,10 +235,10 @@ export function HomePage() {
               </div>
 
               {/* Right Column: Collage Composition */}
-              <div className="lg:col-span-6 relative">
-                <div className="grid grid-cols-12 gap-4 items-center">
-                  <div className="col-span-5 flex flex-col gap-4">
-                    <div className="rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card aspect-[4/3]">
+              <div className="lg:col-span-6 relative min-w-0">
+                <div className="grid grid-cols-12 gap-4 sm:gap-5 items-center">
+                  <div className="col-span-5 flex flex-col gap-4 sm:gap-5">
+                    <div className="rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card aspect-[4/3] shadow-sm">
                       <SafeImage
                         src={STITCH_IMAGES.eventHackathon}
                         alt="Students collaborating at a campus hackathon"
@@ -244,7 +247,7 @@ export function HomePage() {
                     <button
                       type="button"
                       onClick={() => navigate('events')}
-                      className="rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card p-3.5 flex items-center gap-3 text-left hover:border-brand-violet transition-colors cursor-pointer"
+                      className="rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card p-3.5 sm:p-4 flex items-center gap-3 text-left shadow-sm hover:border-brand-violet hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                     >
                       <div className="w-8 h-8 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
                         <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -257,13 +260,13 @@ export function HomePage() {
                     </button>
                   </div>
 
-                  <div className="col-span-7 flex flex-col gap-4">
+                  <div className="col-span-7 flex flex-col gap-4 sm:gap-5">
                     {featuredEvent && (
-                      <div className="rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card">
+                      <div className="rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card shadow-md">
                         <div className="aspect-video overflow-hidden">
                           <SafeImage src={featuredEvent.image} alt={featuredEvent.title} />
                         </div>
-                        <div className="p-4 flex flex-col gap-2">
+                        <div className="p-4 sm:p-5 flex flex-col gap-2">
                           <div className="flex items-center justify-between gap-2">
                             <span className="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">
                               Featured
@@ -291,11 +294,11 @@ export function HomePage() {
                       </div>
                     )}
 
-                    <div className="grid grid-cols-12 gap-3 items-center">
+                    <div className="grid grid-cols-12 gap-3 sm:gap-4 items-center">
                       <button
                         type="button"
                         onClick={() => navigate(user ? 'participant' : 'auth')}
-                        className="col-span-7 rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card p-3 flex items-center gap-2.5 text-left hover:border-brand-violet transition-colors cursor-pointer"
+                        className="col-span-7 rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card p-3 sm:p-3.5 flex items-center gap-2.5 text-left shadow-sm hover:border-brand-violet hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                       >
                         <div className="w-8 h-8 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
                           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -306,7 +309,7 @@ export function HomePage() {
                           Get Your QR Pass
                         </span>
                       </button>
-                      <div className="col-span-5 rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card aspect-[4/3]">
+                      <div className="col-span-5 rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card aspect-[4/3] shadow-sm">
                         <SafeImage
                           src={STITCH_IMAGES.eventAiWorkshop}
                           alt="Students in an AI workshop"
