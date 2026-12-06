@@ -55,20 +55,20 @@ export function PublicHeader() {
 
   const linkClass = (active: boolean) =>
     active
-      ? 'font-label text-label-lg text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0 cursor-pointer'
-      : 'font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer';
+      ? 'px-3 py-1.5 rounded-full bg-light-surface-card/90 dark:bg-dark-surface-card/90 border border-light-outline/70 dark:border-dark-outline/70 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer'
+      : 'px-3 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-card/65 dark:hover:bg-dark-surface-card/65 transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer';
 
   return (
     <header className="sticky top-0 z-40 bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-outline dark:border-dark-outline">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand & Nav Links */}
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-6 xl:gap-8">
           <button
             type="button"
             onClick={() => go('home')}
-            className="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet rounded shrink-0 cursor-pointer"
+            className="group flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet rounded-full shrink-0 cursor-pointer"
           >
-            <div className="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <div className="hero-cta-btn hero-cta-primary w-9 h-9 rounded-full flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
               <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                 event_available
               </span>
@@ -78,7 +78,7 @@ export function PublicHeader() {
             </span>
           </button>
 
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-6">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1.5 xl:gap-2.5">
             <button type="button" onClick={() => go('home')} className={linkClass(route === 'home')}>
               Home
             </button>
@@ -118,7 +118,7 @@ export function PublicHeader() {
               <button
                 type="button"
                 onClick={() => go('admin')}
-                className="font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:opacity-80 transition-opacity duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-3 py-1.5 rounded-full font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:bg-light-surface-card/65 dark:hover:bg-dark-surface-card/65 transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Admin Panel
               </button>
@@ -134,7 +134,7 @@ export function PublicHeader() {
                 type="button"
                 onClick={() => setNotifOpen((o) => !o)}
                 aria-label="Notifications"
-                className="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated transition-colors duration-state-change cursor-pointer"
+                className="hero-cta-btn hero-cta-secondary relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface-secondary dark:focus-visible:ring-offset-dark-surface-secondary"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   notifications
@@ -143,7 +143,7 @@ export function PublicHeader() {
                   <span
                     role="status"
                     aria-label={`${unreadCount} unread notifications`}
-                    className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-teal"
+                    className="absolute top-2 right-2 w-2 h-2 rounded-full bg-brand-teal"
                   />
                 )}
               </button>
@@ -207,7 +207,7 @@ export function PublicHeader() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle dark or light theme"
-            className="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline transition-colors duration-state-change hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated cursor-pointer"
+            className="hero-cta-btn hero-cta-secondary inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface-secondary dark:focus-visible:ring-offset-dark-surface-secondary"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               {theme === 'dark' ? 'light_mode' : 'dark_mode'}
@@ -218,7 +218,7 @@ export function PublicHeader() {
           <button
             type="button"
             onClick={handleCtaClick}
-            className="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
+            className="hero-cta-btn hero-cta-primary hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-light-on-primary dark:text-dark-on-primary font-label text-label-md tracking-[0.01em] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface-secondary dark:focus-visible:ring-offset-dark-surface-secondary"
           >
             <span>{getCtaLabel()}</span>
           </button>
@@ -229,7 +229,7 @@ export function PublicHeader() {
               onClick={logout}
               aria-label="Sign out"
               title="Sign out"
-              className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-error hover:text-error cursor-pointer"
+              className="hero-cta-btn hero-cta-secondary hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-error hover:text-error cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface-secondary dark:focus-visible:ring-offset-dark-surface-secondary"
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 logout
@@ -242,7 +242,7 @@ export function PublicHeader() {
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
             aria-label="Open navigation menu"
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface cursor-pointer"
+            className="hero-cta-btn hero-cta-secondary lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface-secondary dark:focus-visible:ring-offset-dark-surface-secondary"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               {mobileOpen ? 'close' : 'menu'}
@@ -309,7 +309,7 @@ export function PublicHeader() {
                 setMobileOpen(false);
                 handleCtaClick();
               }}
-              className="w-full py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer"
+              className="hero-cta-btn hero-cta-primary w-full py-3 rounded-full text-light-on-primary dark:text-dark-on-primary font-label text-label-md tracking-[0.01em] cursor-pointer"
             >
               {getCtaLabel()}
             </button>
@@ -320,7 +320,7 @@ export function PublicHeader() {
                   setMobileOpen(false);
                   logout();
                 }}
-                className="w-full py-2 rounded border border-light-outline dark:border-dark-outline text-error font-label text-label-md cursor-pointer"
+                className="hero-cta-btn hero-cta-secondary w-full py-2.5 rounded-full border border-light-outline dark:border-dark-outline text-error font-label text-label-md cursor-pointer"
               >
                 Sign Out
               </button>
