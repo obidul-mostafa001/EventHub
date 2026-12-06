@@ -81,49 +81,109 @@ export function HomePage() {
         {/* Hero Section */}
         <section className="relative min-h-[calc(100svh-4rem)] flex items-center border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface overflow-hidden">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            {/* Layer 1: Architectural event-stage grid with soft radial vignette */}
+            <div className="hero-bg-grid absolute inset-0" />
+
+            {/* Layer 2: Ambient stage spotlight mesh orbs */}
+            <div className="hero-orb-a absolute -top-44 -left-32 w-[34rem] h-[34rem] sm:w-[44rem] sm:h-[44rem] rounded-full blur-3xl" />
+            <div className="hero-orb-b absolute -bottom-48 -right-24 w-[32rem] h-[32rem] sm:w-[42rem] sm:h-[42rem] rounded-full blur-3xl" />
+            <div className="hero-orb-c absolute top-1/4 right-1/4 w-[24rem] h-[24rem] sm:w-[30rem] sm:h-[30rem] rounded-full blur-3xl" />
+
+            {/* Layer 3: Animated stage beacon rings, flowing light-beams, and subtle bokeh particles */}
             <svg
-              className="hero-wave-layer w-full h-full opacity-25 dark:opacity-20"
+              className="hero-wave-layer w-full h-full opacity-40 dark:opacity-35"
               viewBox="0 0 1440 720"
               fill="none"
               preserveAspectRatio="xMidYMid slice"
             >
+              <defs>
+                <linearGradient id="heroBeamViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#7167F5" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#7167F5" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#35C7B0" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="heroBeamTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#35C7B0" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#35C7B0" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="#F5B95F" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+
+              {/* Concentric stage spotlight rings behind right-side showcase */}
+              <g className="hero-ring-breathe" transform="translate(1070, 340)">
+                <circle cx="0" cy="0" r="190" stroke="#7167F5" strokeWidth="1" strokeDasharray="6 10" opacity="0.45" />
+                <circle cx="0" cy="0" r="275" stroke="#35C7B0" strokeWidth="1" strokeDasharray="4 14" opacity="0.35" />
+                <circle cx="0" cy="0" r="360" stroke="#7167F5" strokeWidth="0.8" opacity="0.22" />
+              </g>
+
+              {/* Base atmospheric wave tracks */}
               <path
                 d="M-80 560 C 220 440, 480 680, 820 520 C 1120 380, 1320 520, 1540 420"
                 stroke="#7167F5"
-                strokeWidth="2"
+                strokeWidth="1.5"
                 strokeLinecap="round"
+                opacity="0.35"
               />
               <path
                 d="M-80 610 C 260 490, 520 710, 880 560 C 1180 430, 1360 560, 1540 470"
                 stroke="#35C7B0"
-                strokeWidth="1.5"
+                strokeWidth="1.25"
                 strokeLinecap="round"
-                opacity="0.7"
+                opacity="0.3"
               />
               <path
                 d="M-60 180 C 240 100, 460 280, 780 150 C 1080 30, 1300 180, 1520 90"
                 stroke="#7167F5"
-                strokeWidth="1.5"
+                strokeWidth="1.25"
                 strokeLinecap="round"
-                opacity="0.5"
+                opacity="0.25"
               />
+
+              {/* Flowing light-pulse beams traveling along the tracks */}
+              <path
+                className="hero-beam-flow"
+                d="M-80 560 C 220 440, 480 680, 820 520 C 1120 380, 1320 520, 1540 420"
+                stroke="url(#heroBeamViolet)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                className="hero-beam-flow-delayed"
+                d="M-60 180 C 240 100, 460 280, 780 150 C 1080 30, 1300 180, 1520 90"
+                stroke="url(#heroBeamTeal)"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+
+              {/* Preserved subtle geometric accents */}
               <g transform="translate(1220, 140)">
-                <path d="M0 -68 C 24 -44, 24 -12, 0 0 C -24 -12, -24 -44, 0 -68 Z" fill="#7167F5" fillOpacity="0.35" />
-                <path d="M64 -22 C 48 10, 18 18, 0 0 C 12 -24, 38 -36, 64 -22 Z" fill="#35C7B0" fillOpacity="0.3" />
-                <path d="M40 56 C 8 52, -8 24, 0 0 C 26 2, 44 26, 40 56 Z" fill="#7167F5" fillOpacity="0.28" />
-                <path d="M-40 56 C -44 26, -26 2, 0 0 C 8 24, -8 52, -40 56 Z" fill="#35C7B0" fillOpacity="0.28" />
-                <path d="M-64 -22 C -38 -36, -12 -24, 0 0 C -18 18, -48 10, -64 -22 Z" fill="#7167F5" fillOpacity="0.32" />
-                <circle cx="0" cy="0" r="10" fill="#F5B95F" fillOpacity="0.65" />
+                <path d="M0 -68 C 24 -44, 24 -12, 0 0 C -24 -12, -24 -44, 0 -68 Z" fill="#7167F5" fillOpacity="0.28" />
+                <path d="M64 -22 C 48 10, 18 18, 0 0 C 12 -24, 38 -36, 64 -22 Z" fill="#35C7B0" fillOpacity="0.24" />
+                <path d="M40 56 C 8 52, -8 24, 0 0 C 26 2, 44 26, 40 56 Z" fill="#7167F5" fillOpacity="0.22" />
+                <path d="M-40 56 C -44 26, -26 2, 0 0 C 8 24, -8 52, -40 56 Z" fill="#35C7B0" fillOpacity="0.22" />
+                <path d="M-64 -22 C -38 -36, -12 -24, 0 0 C -18 18, -48 10, -64 -22 Z" fill="#7167F5" fillOpacity="0.25" />
+                <circle cx="0" cy="0" r="10" fill="#F5B95F" fillOpacity="0.55" />
               </g>
               <g transform="translate(180, 560) scale(0.85)">
-                <path d="M0 -68 C 24 -44, 24 -12, 0 0 C -24 -12, -24 -44, 0 -68 Z" fill="#35C7B0" fillOpacity="0.32" />
-                <path d="M64 -22 C 48 10, 18 18, 0 0 C 12 -24, 38 -36, 64 -22 Z" fill="#7167F5" fillOpacity="0.28" />
-                <path d="M40 56 C 8 52, -8 24, 0 0 C 26 2, 44 26, 40 56 Z" fill="#35C7B0" fillOpacity="0.25" />
-                <path d="M-40 56 C -44 26, -26 2, 0 0 C 8 24, -8 52, -40 56 Z" fill="#7167F5" fillOpacity="0.25" />
-                <path d="M-64 -22 C -38 -36, -12 -24, 0 0 C -18 18, -48 10, -64 -22 Z" fill="#35C7B0" fillOpacity="0.3" />
-                <circle cx="0" cy="0" r="9" fill="#F5B95F" fillOpacity="0.6" />
+                <path d="M0 -68 C 24 -44, 24 -12, 0 0 C -24 -12, -24 -44, 0 -68 Z" fill="#35C7B0" fillOpacity="0.25" />
+                <path d="M64 -22 C 48 10, 18 18, 0 0 C 12 -24, 38 -36, 64 -22 Z" fill="#7167F5" fillOpacity="0.22" />
+                <path d="M40 56 C 8 52, -8 24, 0 0 C 26 2, 44 26, 40 56 Z" fill="#35C7B0" fillOpacity="0.2" />
+                <path d="M-40 56 C -44 26, -26 2, 0 0 C 8 24, -8 52, -40 56 Z" fill="#7167F5" fillOpacity="0.2" />
+                <path d="M-64 -22 C -38 -36, -12 -24, 0 0 C -18 18, -48 10, -64 -22 Z" fill="#35C7B0" fillOpacity="0.24" />
+                <circle cx="0" cy="0" r="9" fill="#F5B95F" fillOpacity="0.5" />
               </g>
+
+              {/* Floating ambient event-node bokeh particles */}
+              <circle className="hero-particle" cx="310" cy="145" r="3.5" fill="#7167F5" />
+              <circle className="hero-particle-slow" cx="670" cy="110" r="3" fill="#35C7B0" />
+              <circle className="hero-particle-mid" cx="890" cy="590" r="4" fill="#7167F5" />
+              <circle className="hero-particle" cx="1310" cy="490" r="3.5" fill="#35C7B0" />
+              <circle className="hero-particle-slow" cx="510" cy="610" r="3" fill="#F5B95F" />
+              <circle className="hero-particle-mid" cx="1010" cy="130" r="2.5" fill="#F5B95F" />
             </svg>
+
+            {/* Layer 4: Smooth top/bottom atmospheric edge vignette */}
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-light-surface dark:from-dark-surface to-transparent" />
           </div>
 
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 xl:py-20">

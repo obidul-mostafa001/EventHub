@@ -148,12 +148,156 @@
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(10px, -8px, 0) rotate(1.5deg);
+    transform: translate3d(12px, -10px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes hero-orb-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(36px, -24px, 0) scale(1.08);
+    opacity: 0.92;
+  }
+}
+
+@keyframes hero-orb-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-32px, 26px, 0) scale(1.1);
+    opacity: 0.88;
+  }
+}
+
+@keyframes hero-orb-drift-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(20px, 18px, 0) scale(1.06);
+    opacity: 0.75;
+  }
+}
+
+@keyframes hero-beam-travel {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1200;
+  }
+}
+
+@keyframes hero-ring-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.97) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale(1.04) rotate(8deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes hero-particle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(8px, -22px, 0);
+    opacity: 0.8;
   }
 }
 
 .hero-wave-layer {
-  animation: hero-wave-sway 14s ease-in-out infinite;
+  animation: hero-wave-sway 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(83, 71, 214, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(83, 71, 214, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+}
+
+.dark .hero-bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(113, 103, 245, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(113, 103, 245, 0.09) 1px, transparent 1px);
+}
+
+.hero-orb-a {
+  background: radial-gradient(circle, rgba(113, 103, 245, 0.18) 0%, rgba(113, 103, 245, 0.04) 48%, transparent 72%);
+  animation: hero-orb-drift-a 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.dark .hero-orb-a {
+  background: radial-gradient(circle, rgba(113, 103, 245, 0.28) 0%, rgba(113, 103, 245, 0.08) 48%, transparent 72%);
+}
+
+.hero-orb-b {
+  background: radial-gradient(circle, rgba(53, 199, 176, 0.16) 0%, rgba(53, 199, 176, 0.04) 48%, transparent 72%);
+  animation: hero-orb-drift-b 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.dark .hero-orb-b {
+  background: radial-gradient(circle, rgba(53, 199, 176, 0.22) 0%, rgba(53, 199, 176, 0.06) 48%, transparent 72%);
+}
+
+.hero-orb-c {
+  background: radial-gradient(circle, rgba(245, 185, 95, 0.12) 0%, rgba(113, 103, 245, 0.05) 45%, transparent 72%);
+  animation: hero-orb-drift-c 20s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.dark .hero-orb-c {
+  background: radial-gradient(circle, rgba(245, 185, 95, 0.14) 0%, rgba(113, 103, 245, 0.08) 45%, transparent 72%);
+}
+
+.hero-beam-flow {
+  stroke-dasharray: 220 980;
+  animation: hero-beam-travel 9s linear infinite;
+}
+
+.hero-beam-flow-delayed {
+  stroke-dasharray: 180 1020;
+  animation: hero-beam-travel 12s linear infinite;
+  animation-delay: -4s;
+}
+
+.hero-ring-breathe {
+  animation: hero-ring-breathe 12s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.hero-particle {
+  animation: hero-particle-float 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-particle-slow {
+  animation: hero-particle-float 10.5s ease-in-out infinite;
+  animation-delay: -3.5s;
+  will-change: transform, opacity;
+}
+
+.hero-particle-mid {
+  animation: hero-particle-float 8.5s ease-in-out infinite;
+  animation-delay: -1.8s;
+  will-change: transform, opacity;
 }
 
 .hero-cta-btn {
@@ -244,7 +388,16 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-  .hero-wave-layer {
+  .hero-wave-layer,
+  .hero-orb-a,
+  .hero-orb-b,
+  .hero-orb-c,
+  .hero-beam-flow,
+  .hero-beam-flow-delayed,
+  .hero-ring-breathe,
+  .hero-particle,
+  .hero-particle-slow,
+  .hero-particle-mid {
     animation: none !important;
   }
   .hero-cta-btn:hover,
