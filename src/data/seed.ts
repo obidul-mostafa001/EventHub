@@ -1,30 +1,44 @@
+
 export const STITCH_IMAGES = {
   heroTechConference:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBx-6YYBySMk_lp7pqK8zuKUOOt-sFMU6nL1EyHggyggo_OB0h3Xt3CHIXrk8oc7R0vAwwPfkuhYWPLZmCZJ2xteF6GIMPkVbZPJl_u_lS5LMy7MeUKZLXa9wsjM_CuWcRwz27lQaSq4J5H1lsw2U5gYX_0o-WB5mple1Aw_35uOMiwp6igBua2EjBrmgxVrLG-O5vMrgPp8RJ6kavUReE0y_IXw8CssfX9tx-GzKE2SBNV3BBqd_gcfbzN5NB8',
+    '/assets/aistudio/hero-tech-summit.jpg',
+
   eventAiWorkshop:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAos8fAouKqWwmUH9DvtUgdy_XRMnLrhXSXkldz_6g8fQ480Z7FzGUp7XrBxNRTkdkfx7vyQ5R4Yb4IAszITlQtY4nP5PRLkPvc41fGww66CJA2rjbtl3dzL0cmNv2XHhQanLeqMlkQGugjvJaW3XY4qHGPw0g3KdO0hGAJ2JylnfDLurIE7F2TXiBgxkOGEaWQEdy587xKAUpQiBMAvYB9Ht8htQ0rk44YnjtTNuBl2xhfa8HUxEQMF1R3',
+    '/assets/aistudio/ai-workshop-collaboration.jpg',
+
   eventHackathon:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDwowi56vwxFZPiWxv6Wm-k2Ln2pbsdTtbdzD2jj_8axBiwL0mlq6V2EJ0-F03GDxjCYB3XBSXwV2_WsJWLWdkRv514mGtDkB2WlDjm6n8yHAoEe3w2rY28lzManK5xZABenYOYWUd8EsrRkhNyYyWU9NLw4k5JzntW4SvDcOqjiFpkL_-fxhRSdrZm4Na02UWTBdQ0RjIBn2D_ARQrkZuNbgmhqygWX3dmS1Fg-6t_H9aJwgRHIqyfBw',
+    '/assets/aistudio/hackathon-workshop.jpg',
+
   eventEntrepreneurship:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCZhASy1vELSaOYDyRLCodDRI3UNRYB6sQ4SwAKjq9sB8iaPYnul9dTbmQM8m5gB-skGRMtpG7MS8pYywqt8UFDKnF_RUkEH49yAD54nP-9RdCD9eITupxvhVczL7tgSI-LSVQtLYnN9cJg-s9DMXdnrerEtJXdzHkrh2h30x3wT-9kc7C5k0yfN1IpRh48pX3tepPQlJdUg2eNMRG0_A6I9cHurSccdIM0CHzPyykm9OBW7enUbLD5SQ8KANFm6YA',
+    '/assets/aistudio/project-team-meeting.jpg',
+
   eventScienceExpo:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDdp3eVHGW-AgANTdgFagrR67VsJ7rebbAlkpnbE3CMiibfBJgy6QXbyQh4rQRV41cRmWEvAbNVeYzdu5OhPY2DvQIYVezgqfpv6DPvwoJ0PJlA7CuEB-aPLTwtxunSZBFSp8r8ZeBxqOD1Mk1ibo2Umud14fBnfSgdQuV0CGQ49pvuI2kJSLsBAjIyYg0sUMf8KwOumBBmPsWZi2QtWU8-cPWAzszG_OJPn5dwruuIezsIwLwo31GwVTzupA',
+    '/assets/aistudio/campus-tech-expo.jpg',
+
   eventCareerFair:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDJD-BZpu1Uybl1z45I7Wak8SrI_sxt6s1hr9kKfeJaH8VpYGdIZ8j6iuOrrZSmO_mNAW0V5DScjFvMhH1L2JdHBI6UkBp0XxKKpCCHGKnOUgfSZBGukpEnt3mvM-EjfbMDjxNtw4ScGb6pGG2xL6ZbhC79QhM63lW919tqFYGfMlFrnMGzMsEtIsaMNphB88DmjNHJzTmYaxRi5gLEZLLe-74LU12AWjxF9mNSvsX05WMyEu8nEEUfBes',
+    '/assets/aistudio/career-fair-booth.jpg',
+
   venueInnovationHall:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBYJESMjg98f9M3uNwZmeKPjUn72htIPtz9TUbYBIEcPUwvPKyQHcKnLsH1T3L9nDdOHVIrmBSGfQAoWIcWmnSfo3BWRbhuyHcJoIGrcCQA4sGbxrq1uk5Sj2MetwvChKWR0DmRXlBhZSG_vdDIodCYh-bqWJRLQwczh6KtelefNhzb40CNexxMfAHXPR8WggZFO2z6T3iS0HeCU2osJiI_GDXS85HptiDrEngp0E7eh8_IxZmtJJfaYC5NBZEKDg',
+    '/assets/aistudio/campus-innovation-atrium.jpg',
+
   venueEngineeringAtrium:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB8jO8C771UGk4MTTM-xQz3ZzxBeIvYlzfrIuttwI_Pr13TmARZddp4SXjrzNNFAnXcTl7vzRn_tuHO8rmRhL7xorIAzeNUElQGnpQuL53RGSFUrMdZ-UkOAiW8X05K4C2I4hJWkAJ7piGxDfvG5EL-2clMgxN5QYiXvl0tLNkyVKNecmF6HXxVq8pG3IYrxXgkT4eqSRlq4Tyiz_l_7WaJOzM29qZc3e4YRXct1hKrT4w_-GxoeDVsa6h8BoRhT7YO',
+    '/assets/aistudio/campus-innovation-atrium.jpg',
+
   venueBusinessAuditorium:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD_jzp7nyj3nd0zZ9jtiTRXa6j1NM7A66rz7dlRrphljDW-YtN8wkWsPp5l8lSeT4Ag5oh11f0gCkti4j0njDyQuImgkfqmdUNYt-ksjGTcJzSLJkeySOjLbU_kf2764yDBWhgNy_4uGsfzRV6qChPVbjjzscd_Ahq2AQXZFyPNGX2mOoO6CqmbB_t9f0B9uF4Pu7sf4heSfl64LGKdq0F8zeGjxWyHun0bSXmRmWqTexPSWNOV5rL9lv7RHGF5qbl1WA',
+    '/assets/aistudio/university-auditorium.jpg',
+
   venueEngineeringLab:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCSCjXcruJkVPbqFxdnCsZuZ_FurGR90UaiL2WZvfZdTeILnrMH0n8tc0fAYPv8-bvlLad9aQlAm4Y-VFG6HgcVigFzMub_vWyxnNdU3IKJuXkUlFpe-qCgDGYd2ZoHcK97E7cqEAwmi-_OLBb6ZWxk0MU1dUHRhV6srnuxeJCW07W1TYfMUC03L0yQ3BS76Sl3s7grLc1UmlzXkIz4lSed9z9lRtt93_7KKuc7FnfW7k9Un9-yqQitHhSDSkZEkA',
+    '/assets/aistudio/student-laptop-workshop.jpg',
+
   stepDiscoverEvents:
-    'https://lh3.googleusercontent.com/aida/ALJJyrC7l0yTkeNQuuf9iLOmLBvTuKkIUVcsfeNqvDLdgifPesX0cKKzPxVHCNNuIgd3FH0JCZ-hsR4Cp8p_T-xPDSeAUIjY4dQYLsgi-iUOrekGh4JDyhjlol-uvtSDzO-u-SM53XLHQFtZ4thu1Wrf7oaZUh7iyJgnuTaZ3hpZJ4tdoS6Fv4eGXDi0tk6aJLQmqrmTzZEIAfvJt6qO2fw7EeJ4EVeX1d-yoylZgg_JNcb4GU9dshyoTvgkDs-W-LA',
+    '/assets/aistudio/campus-tech-expo.jpg',
+
   stepQrPass:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCSy8jPoFdduxsT-9PFjQJ9v0HLWfLNlzNBBD1LLLjKkidSNdLUjOVaSi0_1eYg6zBjQE3B6XO6WLWVBd9b2_UXcz-Xb_G8ERD90fd3tM93fFd-c388iYAIiTvjBYl0P4oUJwE1hCiGt7cWe3jQTqbibTcJpzejeTI_7OPXPuQGm7FM3oY5ZTJk4O1is2fwXltL3In06M-WWeLsgtMyWdlKD_fI5uolEsQ9j3QisG5VcHm4x-VO',
+    '/assets/aistudio/qr-pass-checkin.jpg',
+
   stepCheckIn:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB-nNMvSIl0AM_eZ6l10Iw8PazbnYO0bGyXNcINVViDJtbXwpnz4zoPJXy1ZwwHzSrdfSUaELYUE3J0bNIdv5bY2VRUsQhhJH6pXPVqGjJakongPHiClh_v7VOppxPzUdSF5aHO6dsWp13U0ZGLNyTrjZZrsCCIYB8PaXWyhI7pyOlkiJVg12n4yZaxfGinyQnryKJSh9k3xq-eDFijksf-FboeCBSFiqQXUo0DkB8kUWQMOc76',
+    '/assets/aistudio/event-checkin-desk.jpg',
+
   organizerGovernance:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDqwNJ6M0b-09tVXzAvoIXiMKkMmBuM_O90TsZkluLEMr8Hp7HJfIUCWUfmn_7vYoFQUR75FmCFD1iRuLb027U3iBc8hqbep84uELU8r50ZTOewqQaLHMP-BivdCwWJLzJ2VNn0sUeS9Ww_jShsB9ZvVxJhR5dsvHbWgW0pmFUEjjmdJXC7XyvNcX4NSczpWNYpqfTjYa2m6RhOXCmA-CFsdyJhPIOJ9I0TGdrb8SOZPyxF3H35e9RsY1PN42Dn',
+    '/assets/aistudio/project-team-meeting.jpg',
 };

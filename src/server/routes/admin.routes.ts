@@ -833,9 +833,7 @@ router.post('/venues', validateBody(adminVenueSchema), async (req: Authenticated
           req.body.features && req.body.features.length > 0
             ? req.body.features
             : [`${req.body.capacity} seats`, 'AV Equipped', 'Campus Wi-Fi'],
-        image:
-          req.body.image ||
-          'https://lh3.googleusercontent.com/aida/ALJJyrBYJESMjg98f9M3uNwZmeKPjUn72htIPtz9TUbYBIEcPUwvPKyQHcKnLsH1T3L9nDdOHVIrmBSGfQAoWIcWmnSfo3BWRbhuyHcJoIGrcCQA4sGbxrq1uk5Sj2MetwvChKWR0DmRXlBhZSG_vdDIodCYh-bqWJRLQwczh6KtelefNhzb40CNexxMfAHXPR8WggZFO2z6T3iS0HeCU2osJiI_GDXS85HptiDrEngp0E7eh8_IxZmtJJfaYC5NBZEKDg',
+        image: req.body.image || '/assets/aistudio/campus-innovation-atrium.jpg',
         status,
         createdBy: req.user!.id,
         approvedBy: status === 'ACTIVE' ? req.user!.id : null,
