@@ -145,7 +145,7 @@ export function SignUpPage() {
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="Tariq Al-Mansoor"
+                placeholder="Obidul Mostafa"
                 className="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3.5 py-2.5 text-body-md"
               />
             </label>
@@ -157,7 +157,7 @@ export function SignUpPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="tariq.mansoor@university.edu"
+                  placeholder="obidulmostafa@gmail.com"
                   className="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3.5 py-2.5 text-body-md"
                 />
               </label>
@@ -167,7 +167,7 @@ export function SignUpPage() {
                   type="tel"
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
-                  placeholder="+1 (555) 234-8910"
+                  placeholder="+880 1685-069984"
                   className="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3.5 py-2.5 text-body-md tabular-nums"
                 />
               </label>
@@ -181,11 +181,11 @@ export function SignUpPage() {
                   onChange={(e) => setDepartment(e.target.value)}
                   className="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3.5 py-2.5 text-body-md"
                 >
-                  <option value="Computer Science">Computer Science</option>
-                  <option value="Software Engineering">Software Engineering</option>
-                  <option value="Electrical Engineering">Electrical Engineering</option>
-                  <option value="Data Science & AI">Data Science &amp; AI</option>
-                  <option value="Business Administration">Business Administration</option>
+                  <option value="Computer Science">CSE</option>
+                  <option value="Software Engineering">FES</option>
+                  <option value="Electrical Engineering">FMRT</option>
+                  <option value="Data Science & AI">MGT</option>
+                  <option value="Business Administration">THM</option>
                 </select>
               </label>
               <label className="flex flex-col gap-1.5">
@@ -194,7 +194,7 @@ export function SignUpPage() {
                   type="text"
                   value={batch}
                   onChange={(e) => setBatch(e.target.value)}
-                  placeholder="e.g. 2026"
+                  placeholder="9th Batch"
                   className="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-3.5 py-2.5 text-body-md tabular-nums"
                 />
               </label>
@@ -288,7 +288,7 @@ export function SignUpPage() {
                       type="text"
                       value={orgName}
                       onChange={(e) => setOrgName(e.target.value)}
-                      placeholder="e.g. Computer Science Society"
+                      placeholder="e.g. CSE Computer Club"
                       className="rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline px-3 py-2 text-body-md"
                     />
                   </label>
